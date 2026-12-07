@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lamorena Beauty Co. | Tienda Oficial</title>
+<meta name="theme-color" content="#F2E4E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.pinimg.com">
+<link rel="dns-prefetch" href="https://http2.mlstatic.com">
+<link rel="dns-prefetch" href="https://encrypted-tbn0.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--crema:#FDFBF7;--marfil:#F8F4EC;--arena:#EDE4D3;--dorado:#B8935A;--dorado-claro:#E8D5B0;--rosa:#F2E4E0;--rosa-medio:#D9B8B0;--rosa-profundo:#B8897E;--pollito:#FFE27A;--pollito-claro:#FFF1B0;--pollito-suave:#FFF8D9;--tx:#2C2620;--tx2:#6B5F54;--tx3:#9B8F82;--rojo:#C0392B;--sombra:rgba(44,38,32,.12)}
@@ -93,17 +99,16 @@ button{font-family:inherit;cursor:pointer}
 .all:hover{background:var(--tx);color:var(--pollito)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px 26px;margin-bottom:70px}
 .card{display:flex;flex-direction:column}
-.card-img{position:relative;aspect-ratio:1;background:var(--crema);border-radius:10px;overflow:hidden;cursor:pointer;display:grid;place-items:center;margin-bottom:14px}
-.card-img::before{content:'◆';position:absolute;font-size:3.5rem;color:var(--dorado-claro)}
-.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.card:hover .card-img img{transform:scale(1.05)}
-.card.ago .card-img img{filter:grayscale(60%);opacity:.65}
+.card-img{position:relative;aspect-ratio:1;background:var(--crema);border-radius:10px;overflow:hidden;cursor:pointer;margin-bottom:16px}
+.card-img::before{content:'◆';position:absolute;inset:0;display:grid;place-items:center;font-size:3.5rem;color:var(--dorado-claro)}
+.card:hover .cs img{transform:scale(1.04)}
+.card.ago .cs img{filter:grayscale(60%);opacity:.65}
 .bdg{position:absolute;top:12px;z-index:3;padding:5px 11px;border-radius:20px;font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
 .bdg.d{left:12px;background:var(--pollito);color:var(--tx)}
 .bdg.a{right:12px;background:var(--tx);color:var(--marfil)}
-.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-top{display:block}
 .card-top h3{font:500 1.15rem/1.25 'Cormorant Garamond',serif}
-.precio{font:500 1.3rem 'Cormorant Garamond',serif;color:var(--dorado);text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.precio{font:500 1.35rem 'Cormorant Garamond',serif;color:var(--dorado);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;line-height:1.2;margin-top:8px}
 .antes{text-decoration:line-through;color:var(--tx3);font-size:.9rem;font-weight:400}
 .ahora{color:var(--rojo);font-weight:600}
 .desc{font-size:.72rem;color:var(--tx3);margin:6px 0 14px;flex-grow:1}
@@ -188,8 +193,30 @@ footer .star{--s:16px}
 
 @media(max-width:900px){.pbox{grid-template-columns:1fr;padding:34px 26px;gap:26px}.car{min-height:320px}}
 @media(max-width:768px){.nav-links,.hide-m{display:none}.nav{padding:12px 16px}.logo{font-size:1.7rem}.wrap{padding:0 16px}.hero{margin:4px 16px 0}.w-in h1{font-size:3.4rem}}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:26px 14px}.card-top{flex-direction:column;gap:2px}.precio{align-items:flex-start;text-align:left}.desc{display:none}.acts{flex-direction:column}.qty{justify-content:space-between}.qty button{flex:1}.sec-h h2{font-size:1.5rem}.box{padding:34px 22px}.how{padding:36px 18px}.hero .star:nth-of-type(n+4){display:none}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:26px 14px}.card-top h3{font-size:1rem}.precio{font-size:1.15rem;margin-top:6px}.desc{display:none}.acts{flex-direction:column}.qty{justify-content:space-between}.qty button{flex:1}.sec-h h2{font-size:1.5rem}.box{padding:34px 22px}.how{padding:36px 18px}.hero .star:nth-of-type(n+4){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== optimización + galería en tarjetas + espaciados ===== */
+.card{min-width:0;content-visibility:auto;contain-intrinsic-height:auto 440px}
+.overlay,.modal{backdrop-filter:none}
+.ctrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.ctrack::-webkit-scrollbar{display:none}
+.cs{flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:hidden}
+.cs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s}
+.cdots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.cd{position:relative;cursor:pointer;display:block;width:6px;height:6px;border-radius:50%;background:rgba(253,251,247,.75);border:1px solid rgba(44,38,32,.25);transition:.25s}
+.cd::after{content:'';position:absolute;inset:-8px}
+.cd.on{background:var(--pollito);border-color:var(--tx);transform:scale(1.25)}
+.card-top h3{min-width:0}
+.desc{margin:8px 0 4px}
+.acts{margin-top:auto;padding-top:16px}
+.lock{overflow:hidden}
+.pprice{margin-bottom:30px}
+.vl{margin-bottom:12px}
+.vopts{gap:12px;margin-bottom:28px}
+.vopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;padding:14px 16px;line-height:1.3}
+.vopt .op{font-weight:600;font-size:.84rem;color:var(--dorado)}
+.vopt.on .op{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -199,7 +226,7 @@ footer .star{--s:16px}
   <button class="sb-close" onclick="toggleMenu()" aria-label="Cerrar">✕</button>
   <div class="sb-brand"><div class="logo">Lamorena</div><small>Beauty Co.</small></div>
   <div class="search-w">
-    <input id="searchInput" placeholder="Buscar producto..." oninput="buscar(this.value)">
+    <input id="searchInput" placeholder="Buscar producto..." oninput="buscarD(this.value)">
     <button id="searchClear" onclick="limpiar()" aria-label="Limpiar">✕</button>
   </div>
   <div id="searchResults"></div>
@@ -257,7 +284,7 @@ footer .star{--s:16px}
   </header>
 
   <section class="hero">
-    <img referrerpolicy="no-referrer" src="https://i.pinimg.com/736x/55/fe/3d/55fe3d72b725ac22f5485f7672fbc2f6.jpg" alt="Lamorena Beauty">
+    <img referrerpolicy="no-referrer" fetchpriority="high" decoding="async" src="https://i.pinimg.com/736x/55/fe/3d/55fe3d72b725ac22f5485f7672fbc2f6.jpg" alt="Lamorena Beauty">
     <i class="star" style="position:absolute;top:22%;left:18%;--s:38px;--c:var(--pollito)"></i>
     <i class="star" style="position:absolute;top:14%;left:56%;--s:30px;--c:var(--rosa-medio);animation-delay:-1s"></i>
     <i class="star" style="position:absolute;top:34%;right:12%;--s:42px;--c:var(--pollito);animation-delay:-2s"></i>
@@ -273,11 +300,11 @@ footer .star{--s:16px}
   <div class="wrap">
     <section class="sec" id="sec">
       <div class="cban" id="banSkin">
-        <img referrerpolicy="no-referrer" src="https://media.istockphoto.com/id/1832208611/es/foto/diversidad-de-rostros-grupos-de-belleza-y-mujeres-felices-con-cosm%C3%A9ticos-naturales-brillo-para.jpg?s=2048x2048&w=is&k=20&c=EBHV5lSRvRZbCGwxbk8bBzF4gGGi3ahbF6qtBbBjMMM=" alt="Skincare Coreano K-Beauty">
+        <img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="https://media.istockphoto.com/id/1832208611/es/foto/diversidad-de-rostros-grupos-de-belleza-y-mujeres-felices-con-cosm%C3%A9ticos-naturales-brillo-para.jpg?s=2048x2048&w=is&k=20&c=EBHV5lSRvRZbCGwxbk8bBzF4gGGi3ahbF6qtBbBjMMM=" alt="Skincare Coreano K-Beauty">
         <div><small>K-Beauty</small><h3>Skincare Coreano</h3></div>
       </div>
       <div class="cban" id="banMaq">
-        <img referrerpolicy="no-referrer" src="https://i.pinimg.com/736x/22/2f/e0/222fe01fd086edc4719622d93e0cf0da.jpg" alt="Maquillaje Profesional">
+        <img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="https://i.pinimg.com/736x/22/2f/e0/222fe01fd086edc4719622d93e0cf0da.jpg" alt="Maquillaje Profesional">
         <div><small>Beauty</small><h3>Maquillaje Profesional</h3></div>
       </div>
       <div class="sec-h"><h2 id="secTitle">Todos los Productos</h2><button class="all" onclick="filtrarCat('all')">Ver todo</button></div>
@@ -333,35 +360,35 @@ footer .star{--s:16px}
 
 <script>
 const productos=[
-{id:1,nombre:"Bloqueador Solar Mixsoon Bean Sun Serum SPF 50+",descripcion:"Protección SPF 50+ PA++++. Hidrata y calma con textura ligera.",componentes:"Centella Asiática + Ácido Hialurónico",precio:70000,precioFinal:50000,descuento:29,categoria:"skincare",marca:"mixsoon",imagenes:["https://www.flawlesstore.com.co/cdn/shop/files/250121mixsoon42165_1.webp?v=1778707358&width=3840","https://www.flodiaperu.com/cdn/shop/files/IMG-0933.jpg?v=1762540567&width=500"]},
-{id:2,nombre:"Bloqueador Solar Skin1004 Madagascar Centella",descripcion:"Protección SPF 50. Textura ligera, acabado luminoso sin rastro blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:80000,precioFinal:60000,descuento:25,categoria:"skincare",marca:"skin1004",imagenes:["https://i.pinimg.com/736x/da/e0/e1/dae0e17ad0cdf1a6eccc20fab6901e86.jpg","https://chokchokskin.co/cdn/shop/files/61wO9LUfoML._SL1000_c5738525-0821-488f-886f-39fc8dc10a21.jpg?v=1749478189","https://www.selfcareskin.com.co/cdn/shop/files/342.png?v=1735968847&width=1445"],tiktok:"https://vt.tiktok.com/ZSbYwnWt5/"},
+{id:1,nombre:"Bloqueador Solar Mixsoon Bean Sun Serum SPF 50+",descripcion:"Protección SPF 50+ PA++++. Hidrata y calma con textura ligera.",componentes:"Centella Asiática + Ácido Hialurónico",precio:70000,precioFinal:50000,descuento:29,categoria:"skincare",marca:"mixsoon",imagenes:["https://www.flawlesstore.com.co/cdn/shop/files/250121mixsoon42165_1.webp?v=1778707358&width=1000","https://www.flodiaperu.com/cdn/shop/files/IMG-0933.jpg?v=1762540567&width=500"]},
+{id:2,nombre:"Bloqueador Solar Skin1004 Madagascar Centella",descripcion:"Protección SPF 50. Textura ligera, acabado luminoso sin rastro blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:80000,precioFinal:60000,descuento:25,categoria:"skincare",marca:"skin1004",imagenes:["https://i.pinimg.com/736x/da/e0/e1/dae0e17ad0cdf1a6eccc20fab6901e86.jpg","https://chokchokskin.co/cdn/shop/files/61wO9LUfoML._SL1000_c5738525-0821-488f-886f-39fc8dc10a21.jpg?v=1749478189&width=1000","https://www.selfcareskin.com.co/cdn/shop/files/342.png?v=1735968847&width=1000"],tiktok:"https://vt.tiktok.com/ZSbYwnWt5/"},
 {id:24,nombre:"Mascarilla Biodance Bio-Collagen Real Deep Mask",descripcion:"Mascarilla facial de hidrogel con bio-colágeno que se adhiere perfectamente al rostro. Hidrata profundamente, mejora la elasticidad y reduce la apariencia de líneas de expresión. Su textura tipo gel se vuelve transparente al contacto con la piel, permitiendo que los activos penetren de manera efectiva. Ideal para una rutina de autocuidado intensiva.",componentes:"Bio-Colágeno + Ácido Hialurónico",precio:35000,precioFinal:27500,descuento:21,categoria:"skincare",marca:"biodance",video:"https://pin.it/6GXtImIhO",imagenes:["https://i.pinimg.com/736x/ed/56/5d/ed565db2909099a892cd5a2e1037cb4b.jpg","https://i.pinimg.com/736x/42/77/73/42777352254562f57c2010c7aa403b2d.jpg","https://i.pinimg.com/736x/8d/a6/ad/8da6ad3dd2fe44d82d2032f7adc0c854.jpg"]},
 {id:25,nombre:"Mascarilla Medicube Collagen Night Wrapping Mask",descripcion:"Mascarilla nocturna de colágeno que actúa mientras duermes, formando una capa transparente que sella la hidratación y los activos en la piel. Al despertar, la piel se siente más firme, hidratada y con un aspecto renovado. Su fórmula con colágeno y ácido hialurónico ayuda a mejorar la elasticidad y a reducir la apariencia de líneas finas. Ideal para todo tipo de piel, especialmente para pieles maduras o deshidratadas.",componentes:"Colágeno + Ácido Hialurónico",precio:32000,precioFinal:27500,descuento:14,categoria:"skincare",marca:"medicube",video:"https://pin.it/3xQGiYuKz",imagenes:["https://i.pinimg.com/736x/a6/fb/60/a6fb60603604e32f450361678604494b.jpg","https://i.pinimg.com/736x/b0/c1/df/b0c1df78d839bd613f9db8b415c99c94.jpg"]},
 {id:3,nombre:"Madagascar Centella Ampoule 30ml",descripcion:"Ampolla calmante con Centella Asiática pura de Madagascar. Hidrata profundamente y refuerza la barrera cutánea.",componentes:"Centella Asiática 100% + Ácido Hialurónico",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://cdn.50-ml.media/media/catalog/product/s/k/skin_1004_centella_ampoule_30_ml_1.jpg","https://i.pinimg.com/736x/11/78/5f/11785f1d7b88264666548a68a92fac5a.jpg"]},
 {id:4,nombre:"Madagascar Centella Poremizing Fresh Ampoule 30ml",descripcion:"Ampolla refrescante con efecto minimizador de poros. Controla el exceso de sebo y matifica la piel.",componentes:"Centella Asiática + Arcilla Rosa + Niacinamida",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://kbeautyforyou.hu/cdn/shop/files/SKIN1004--Madagascar-Centella-Poremizing-Fresh-Ampoule-arcszerum.jpg?v=1752335842","https://i.pinimg.com/736x/7e/78/7f/7e787f55dfa41ba3b4cc81c718dd4a2c.jpg"]},
-{id:5,nombre:"Madagascar Centella Tone Brightening Capsule Ampoule 30ml",descripcion:"Ampolla iluminadora con cápsulas de vitamina que unifican el tono y reducen manchas.",componentes:"Centella Asiática + Niacinamida + Vitamina C",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://harumiglobal.com/cdn/shop/files/DSC08393.jpg?v=1742843925&width=3840","https://i.pinimg.com/736x/cd/ba/4b/cdba4b4431a4a225d2edd3a358c83885.jpg"]},
-{id:6,nombre:"Madagascar Centella T-Trica Relief Ampoule 30ml",descripcion:"Ampolla de alivio intensivo con complejo T-Trica. Calma rojeces y reduce brotes de acné.",componentes:"Centella Asiática + Té Verde + Ácido Hialurónico",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://media.falabella.com/falabellaCO/151912152_02/w=1500,h=1500,fit=cover","https://i.pinimg.com/1200x/78/7b/49/787b49ad51439538769bfabda5085e81.jpg"]},
-{id:7,nombre:"Madagascar Centella Hyalu-Cica Silky-Fit Sun Stick",descripcion:"Barra solar SPF50+ PA++++. Acabado sedoso, sin residuo blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:55000,categoria:"skincare",marca:"skin1004",imagenes:["https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/sio/sio83021/y/18.jpg","https://m.media-amazon.com/images/I/41lt1vFKP4L._AC_UF1000,1000_QL80_.jpg","https://www.skin1004.com/cdn/shop/files/skin1004-sun-hyalu-cica-silky-fit-sun-stick-1244408711.png?v=1781512992"]},
+{id:5,nombre:"Madagascar Centella Tone Brightening Capsule Ampoule 30ml",descripcion:"Ampolla iluminadora con cápsulas de vitamina que unifican el tono y reducen manchas.",componentes:"Centella Asiática + Niacinamida + Vitamina C",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://harumiglobal.com/cdn/shop/files/DSC08393.jpg?v=1742843925&width=1000","https://i.pinimg.com/736x/cd/ba/4b/cdba4b4431a4a225d2edd3a358c83885.jpg"]},
+{id:6,nombre:"Madagascar Centella T-Trica Relief Ampoule 30ml",descripcion:"Ampolla de alivio intensivo con complejo T-Trica. Calma rojeces y reduce brotes de acné.",componentes:"Centella Asiática + Té Verde + Ácido Hialurónico",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://media.falabella.com/falabellaCO/151912152_02/w=1000,h=1000,fit=cover","https://i.pinimg.com/1200x/78/7b/49/787b49ad51439538769bfabda5085e81.jpg"]},
+{id:7,nombre:"Madagascar Centella Hyalu-Cica Silky-Fit Sun Stick",descripcion:"Barra solar SPF50+ PA++++. Acabado sedoso, sin residuo blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:55000,categoria:"skincare",marca:"skin1004",imagenes:["https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/sio/sio83021/y/18.jpg","https://m.media-amazon.com/images/I/41lt1vFKP4L._AC_UF1000,1000_QL80_.jpg","https://www.skin1004.com/cdn/shop/files/skin1004-sun-hyalu-cica-silky-fit-sun-stick-1244408711.png?v=1781512992&width=1000"]},
 {id:8,nombre:"Centella Poremizing Quick Clay Stick Mask",descripcion:"Mascarilla de arcilla en barra. Limpia poros, absorbe grasa.",componentes:"Centella Asiática + Arcilla Caolín",precio:70000,categoria:"skincare",marca:"skin1004",imagenes:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp865JOADLyuWVIVHz1xK61tquaa0j9-L7RuxHiCed6SQZM6eMtFTz2q8&s=10"]},
 {id:26,nombre:"SKIN1004 Madagascar Centella Hyalu Cica Hydrating Mask",descripcion:"Mascarilla facial de tela enriquecida con extracto de Centella Asiática de Madagascar. Calma, hidrata y repara la piel irritada. Su textura suave se adhiere perfectamente al rostro para una absorción óptima de los activos, dejando la piel fresca, luminosa y revitalizada.",componentes:"Extracto de Centella Asiática + Ácido Hialurónico",precio:12000,categoria:"skincare",marca:"skin1004",imagenes:["https://http2.mlstatic.com/D_NQ_NP_854370-MLA89178946560_082025-O.webp","https://i.pinimg.com/1200x/a5/4b/0e/a54b0e21aedeed39d100a4cb80c14d7d.jpg"]},
 {id:9,nombre:"COSRX Low pH Good Morning Gel Cleanser (150ml)",descripcion:"Gel limpiador de bajo pH. Limpia suavemente sin resecar.",componentes:"Ácido Betulínico + Té Verde",precio:65000,categoria:"skincare",marca:"cosrx",imagenes:["https://my-kare.com/cdn/shop/files/COSRX-Low-pH-Good-Morning-Gel-Cleanser-2_1200x.jpg?v=1740241317"]},
-{id:29,nombre:"Dr.Althea 345 Relief Cream Mist 100ml",descripcion:"Bruma facial en crema que une una capa de crema nutritiva con una capa de agua-esencia. Hidrata al instante, calma la piel sensible o irritada y ayuda a fortalecer la barrera cutánea, con un acabado fresco y sin sensación pegajosa. Agítala bien antes de usar. Presentación de 100ml.",componentes:"Centella Asiática + Pantenol",precio:90000,categoria:"skincare",marca:"dralthea",imagenes:["https://i.pinimg.com/736x/d1/02/1c/d1021ccfcd7ee5385f5c465d5621e96b.jpg","https://i.pinimg.com/1200x/d5/95/ea/d595ea945f97f6d8f569f9e00a3424d4.jpg","https://rosavainilla.co/cdn/shop/files/68503_dr.-althea-345-relief-cream-mist-100ml-2.webp?v=1782447776&width=1946"]},
+{id:29,nombre:"Dr.Althea 345 Relief Cream Mist 100ml",descripcion:"Bruma facial en crema que une una capa de crema nutritiva con una capa de agua-esencia. Hidrata al instante, calma la piel sensible o irritada y ayuda a fortalecer la barrera cutánea, con un acabado fresco y sin sensación pegajosa. Agítala bien antes de usar. Presentación de 100ml.",componentes:"Centella Asiática + Pantenol",precio:90000,categoria:"skincare",marca:"dralthea",imagenes:["https://i.pinimg.com/736x/d1/02/1c/d1021ccfcd7ee5385f5c465d5621e96b.jpg","https://i.pinimg.com/1200x/d5/95/ea/d595ea945f97f6d8f569f9e00a3424d4.jpg","https://rosavainilla.co/cdn/shop/files/68503_dr.-althea-345-relief-cream-mist-100ml-2.webp?v=1782447776&width=1000"]},
 {id:30,nombre:"COSRX Clear Fit Master Patch",descripcion:"Parches de hidrocoloide ultradelgados con acabado mate, casi invisibles incluso bajo el maquillaje. Absorben las impurezas del brote, lo protegen de bacterias y ayudan a una cicatrización más rápida. Se pueden usar de día; cámbialo cuando se ponga blanco. Incluye 18 parches.",componentes:"Hidrocoloide + Goma de Celulosa",precio:18000,categoria:"skincare",marca:"cosrx",imagenes:["https://i.pinimg.com/1200x/32/e7/b6/32e7b61b5eadac7359f96a7bef81c3d7.jpg","https://i.pinimg.com/1200x/38/b7/26/38b726002ccbe754f85ddf299271ad89.jpg","https://i.pinimg.com/1200x/d7/c4/05/d7c4052c4ced0f459cdf5ea358aed849.jpg"]},
 {id:31,nombre:"Tage Cica-Tree Shaking Glow Sun Fixer",descripcion:"Spray fijador de maquillaje con protección solar SPF 50+ PA++++. Su fórmula en tres capas (aceite, polvo y agua) se agita antes de usar y deja un acabado luminoso y fresco sin apelmazar. Calma e hidrata la piel, y es ideal como último paso de tu maquillaje. Presentación de 50ml.",componentes:"Agua de Árbol de Té + Centella Asiática",precio:60000,categoria:"skincare",marca:"tage",imagenes:["https://i.pinimg.com/736x/bb/c4/74/bbc4743b2a13753baa5e585ea8413b42.jpg","https://i.pinimg.com/1200x/67/74/b2/6774b2b27f0b2840870bd87788e18f06.jpg","https://i.pinimg.com/736x/c7/09/a1/c709a150237f5d3d513a388ab6efc2e5.jpg"]},
 {id:32,nombre:"TAGE Cica Tree Water Jelly Sun Serum (50ml)",descripcion:"Sérum solar en textura de gel acuoso con protección SPF 50+ PA++++. Hidrata y refresca la piel, se absorbe rápido y no deja residuo blanco ni sensación pegajosa, por eso también sirve como base de maquillaje. Contiene más de 50% de agua de árbol de té que ayuda a calmar la piel. Presentación de 50ml.",componentes:"Agua de Árbol de Té + Centella Asiática",precio:65000,categoria:"skincare",marca:"tage",imagenes:["https://i.pinimg.com/1200x/f8/96/0d/f8960da7e0c185af3b3f07c61f114046.jpg","https://i.pinimg.com/736x/f3/6a/52/f36a529edeb5e4f846b4fd72d2489df5.jpg","https://i.pinimg.com/736x/33/ca/3c/33ca3c95cd2350f13e498e80660b8874.jpg"]},
-{id:33,nombre:"SKIN1004 Madagascar Centella Poremizing Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para una rutina completa de cuidado de poros: espuma limpiadora (20ml), tóner (30ml), ampolla (30ml) y crema en gel (30ml). Limpia, ayuda a controlar el exceso de grasa, refina la apariencia de los poros y calma la piel. Ideal para piel grasa o mixta y para llevar a todas partes.",componentes:"Centella Asiática + Sal Rosada del Himalaya",precio:110000,categoria:"skincare",marca:"skin1004",imagenes:["https://www.skin1004.com/cdn/shop/files/skin1004-4-piece-kit-poremizing-travel-kit-1231270778.jpg?v=1775458748","https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/49/375/L_g0223337549_000.jpg","https://usskincare2.com/wp-content/uploads/2026/05/img_8318.jpeg"]},
-{id:34,nombre:"SKIN1004 Madagascar Centella Tea-Trica Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para piel con imperfecciones o irritada: espuma limpiadora BHA (20ml), tóner purificante (30ml), ampolla Relief (30ml) y crema B5 (30ml). Ayuda a calmar la irritación y las rojeces, controlar el exceso de grasa y mantener la piel limpia y equilibrada. Ideal para probar la línea o viajar.",componentes:"Centella Asiática + Árbol de Té",precio:110000,categoria:"skincare",marca:"skin1004",imagenes:["https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit04_png.webp?v=1776223458","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit05.jpg?v=1776223458","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit02_jpg.webp?v=1776223458"]},
+{id:33,nombre:"SKIN1004 Madagascar Centella Poremizing Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para una rutina completa de cuidado de poros: espuma limpiadora (20ml), tóner (30ml), ampolla (30ml) y crema en gel (30ml). Limpia, ayuda a controlar el exceso de grasa, refina la apariencia de los poros y calma la piel. Ideal para piel grasa o mixta y para llevar a todas partes.",componentes:"Centella Asiática + Sal Rosada del Himalaya",precio:110000,categoria:"skincare",marca:"skin1004",imagenes:["https://www.skin1004.com/cdn/shop/files/skin1004-4-piece-kit-poremizing-travel-kit-1231270778.jpg?v=1775458748&width=1000","https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/49/375/L_g0223337549_000.jpg","https://usskincare2.com/wp-content/uploads/2026/05/img_8318.jpeg"]},
+{id:34,nombre:"SKIN1004 Madagascar Centella Tea-Trica Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para piel con imperfecciones o irritada: espuma limpiadora BHA (20ml), tóner purificante (30ml), ampolla Relief (30ml) y crema B5 (30ml). Ayuda a calmar la irritación y las rojeces, controlar el exceso de grasa y mantener la piel limpia y equilibrada. Ideal para probar la línea o viajar.",componentes:"Centella Asiática + Árbol de Té",precio:110000,categoria:"skincare",marca:"skin1004",imagenes:["https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit04_png.webp?v=1776223458&width=1000","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit05.jpg?v=1776223458&width=1000","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit02_jpg.webp?v=1776223458&width=1000"]},
 {id:10,nombre:"Rubor Líquido Trendy Star",descripcion:"Fórmula ligera, acabado natural mate. Tonos: 03, 04, 05.",precio:16000,categoria:"maquillaje",marca:"trendy",variantes:["Tono 03","Tono 04","Tono 05"],imagenes:["https://b2ctrendy.vtexassets.com/assets/vtex.file-manager-graphql/images/1506d358-d898-490c-8aee-fc206ddb14de___0d1ad08aa79b269b91ada9b7ac4ef1c7.jpg","https://b2ctrendy.vtexassets.com/arquivos/ids/159959/RCS2205-RCS2205--01-3.jpg.jpg?v=638774079656930000"]},
 {id:11,nombre:"Rubor en Crema Trendy by Camila Orrego (Rubor Vergüenza)",descripcion:"Acabado natural y luminoso. Se difumina con los dedos.",componentes:"Manteca de Karité + Vitamina E",precio:20000,categoria:"maquillaje",marca:"trendy",imagenes:["https://http2.mlstatic.com/D_NQ_NP_961801-MLA106669725290_022026-O.webp"]},
 {id:12,nombre:"Kit de Cejas Trendy by Camila Orrego",descripcion:"Paleta 2 en 1 con pomada y sombras. Incluye aplicador.",precio:15000,categoria:"maquillaje",marca:"trendy",imagenes:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjLyp5ZXq0bJPwbd5TFB-ceRAYQRptKubUvNqkaSQHnw&s=10"]},
 {id:13,nombre:"Corrector de Soleva",descripcion:"Cobertura media a total, acabado natural. Tono 0.5n.",componentes:"Hidratante + Vitamina E",precio:27000,categoria:"maquillaje",marca:"soleva",imagenes:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtHcuQ2lIWUNrVnYdkamC6ny0vuuG0PcaqHP8T8CU5zg&s=10"]},
 {id:14,nombre:"Bloomshell My Concealer (20ml)",descripcion:"Cobertura media, acabado natural. Tonos 05-08.",componentes:"Vitamina E + Ácido Hialurónico",precio:24000,categoria:"maquillaje",marca:"bloomshell",imagenes:["https://mysticstore.com.co/wp-content/uploads/2025/07/My-concealer-big-20-ml-NATURAL-BloomShell.png"]},
 {id:15,nombre:"Contorno Bloom Cream Sculpt Bloomshell",descripcion:"Paleta 2 en 1 en crema y polvo. Tonos: Deep, Toasted.",precio:30000,categoria:"maquillaje",marca:"bloomshell",imagenes:["https://bonitaexpress.co/wp-content/uploads/2024/10/Bloom-Cream-contorno-en-duo-bloomshell-toasted.jpg"]},
-{id:16,nombre:"Paleta Bloom Tropical Luminous – Bronzer y Contorno",descripcion:"Dos tonos de contorno en polvo. Acabado mate natural.",precio:30000,categoria:"maquillaje",marca:"bloomshell",imagenes:["https://bloomshell.co/cdn/shop/files/17-3.png?v=1788326031"]},
+{id:16,nombre:"Paleta Bloom Tropical Luminous – Bronzer y Contorno",descripcion:"Dos tonos de contorno en polvo. Acabado mate natural.",precio:30000,categoria:"maquillaje",marca:"bloomshell",imagenes:["https://bloomshell.co/cdn/shop/files/17-3.png?v=1788326031&width=1000"]},
 {id:17,nombre:"Contorno Queen Trendy by Camila Orrego",descripcion:"Contorno líquido en crema. Fórmula cremosa para esculpir.",precio:20000,categoria:"maquillaje",marca:"trendy",imagenes:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpAr2J45L3x9j7jyeTqt3TiSoy23C66FqCMvoWlfSBXA&s=10"]},
-{id:18,nombre:"Pestañina Prosa",descripcion:"Máscara de pestañas de larga duración con fórmula resistente al agua y al sudor. Define, alarga y da volumen sin grumos ni sensación pesada.",componentes:"Cera de Carnauba + Provitamina B5",precio:21500,categoria:"maquillaje",marca:"prosa",variantes:["Rosada","Gris Clarito"],imagenes:["https://tiendasmartina.com/cdn/shop/files/prosamaxsilicon.png?v=1785450136&width=1200","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf9WIKPmBUtaT3ZJPGLd0u5A2vHvtNrnvvLX6dWRLd9Q&s=10","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRcm0yOfGQkHN7PiUEvXMZ7MxmqAkzFWp-9PtofjZCoGxRRzJglGF7sUk&s=10"]},
-{id:22,nombre:"Papeletas Quita Grasa OG",descripcion:"Papelitos matificantes que absorben el exceso de grasa y brillo del rostro al instante.",componentes:"Fibra Natural Absorbente + Carbón Activado",precio:11000,categoria:"maquillaje",marca:"og",imagenes:["https://ogmantra.co/cdn/shop/files/PAPELES.jpg?v=1730129202"]},
-{id:23,nombre:"Serum Blush Flushy Blushy de Anik",descripcion:"Rubor líquido tipo sérum con acabado natural y luminoso. Disponible en dos tonos: 03 Toasty y 04 That Girl.",componentes:"Ácido Hialurónico + Vitamina E",precio:28000,categoria:"maquillaje",marca:"anik",variantes:["03 Toasty","04 That Girl"],imagenes:["https://anikmakeup.com/cdn/shop/files/9_c7be5a25-53ff-4cf5-a7f4-d03ae39d4e58.jpg?v=1772816298","https://anikmakeup.com/cdn/shop/files/5_5.jpg?v=1791313346","https://anikmakeup.com/cdn/shop/files/10_32230229-d2af-44c7-9c40-54950e0277ce.jpg?v=1772816298"]},
+{id:18,nombre:"Pestañina Prosa",descripcion:"Máscara de pestañas de larga duración con fórmula resistente al agua y al sudor. Define, alarga y da volumen sin grumos ni sensación pesada.",componentes:"Cera de Carnauba + Provitamina B5",precio:21500,categoria:"maquillaje",marca:"prosa",variantes:["Rosada","Gris Clarito"],imagenes:["https://tiendasmartina.com/cdn/shop/files/prosamaxsilicon.png?v=1785450136&width=1000","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf9WIKPmBUtaT3ZJPGLd0u5A2vHvtNrnvvLX6dWRLd9Q&s=10","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRcm0yOfGQkHN7PiUEvXMZ7MxmqAkzFWp-9PtofjZCoGxRRzJglGF7sUk&s=10"]},
+{id:22,nombre:"Papeletas Quita Grasa OG",descripcion:"Papelitos matificantes que absorben el exceso de grasa y brillo del rostro al instante.",componentes:"Fibra Natural Absorbente + Carbón Activado",precio:11000,categoria:"maquillaje",marca:"og",imagenes:["https://ogmantra.co/cdn/shop/files/PAPELES.jpg?v=1730129202&width=1000"]},
+{id:23,nombre:"Serum Blush Flushy Blushy de Anik",descripcion:"Rubor líquido tipo sérum con acabado natural y luminoso. Disponible en dos tonos: 03 Toasty y 04 That Girl.",componentes:"Ácido Hialurónico + Vitamina E",precio:28000,categoria:"maquillaje",marca:"anik",variantes:["03 Toasty","04 That Girl"],imagenes:["https://anikmakeup.com/cdn/shop/files/9_c7be5a25-53ff-4cf5-a7f4-d03ae39d4e58.jpg?v=1772816298&width=1000","https://anikmakeup.com/cdn/shop/files/5_5.jpg?v=1791313346&width=1000","https://anikmakeup.com/cdn/shop/files/10_32230229-d2af-44c7-9c40-54950e0277ce.jpg?v=1772816298&width=1000"]},
 {id:27,nombre:"Brochas Maange",descripcion:"Brochas de maquillaje Maange. Elige el kit completo o llévalas por separado, a tu gusto.",precio:5000,categoria:"maquillaje",marca:"maange",opciones:[{nombre:"Kit completo",precio:25000},{nombre:"Brocha individual",precio:5000}],imagenes:["https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQOSTrW1WDu3zshzmUkLQx1xnJgjTjlbo62XNBAzPRoxCxMhV-s","https://img.ltwebstatic.com/v4/j/spmp/2025/08/11/ec/1754892860d5ceb4a09e139afa45812dfc16a346fb_thumbnail_750x999.webp"]},
 {id:19,nombre:"Lip Oil Sandía – Trendy by Camila Orrego",descripcion:"Aceite labial glossy, aroma sandía. Tonos 04, 06.",componentes:"Vitamina E + Aceites Emolientes",precio:15000,categoria:"labios",marca:"trendy",imagenes:["https://tucatalogodemaquillaje.com/wp-content/uploads/2025/11/lip-oil-sandia-trendy.jpg"]},
 {id:20,nombre:"Brillo de Labios HoloGlam - Trendy",descripcion:"Gloss con destellos holográficos. 4 tonos.",componentes:"Partículas Holográficas + Aceites",precio:15000,categoria:"labios",marca:"trendy",imagenes:["https://http2.mlstatic.com/D_NQ_NP_611854-MCO109218117590_042026-O.webp"]},
@@ -379,28 +406,37 @@ const pf=p=>p.precioFinal!==undefined?p.precioFinal:p.descuento?Math.round(p.pre
 const precioHTML=p=>p.opciones?`Desde ${fmt(Math.min(...p.opciones.map(o=>o.precio)))}`:(p.descuento||p.precioFinal!==undefined)?`<s class="antes">${fmt(p.precio)}</s><b class="ahora">${fmt(pf(p))}</b>`:fmt(p.precio);
 
 /* menú y búsqueda */
-function toggleMenu(){$('sidebar').classList.toggle('on');$('overlay').classList.toggle('on')}
-function closeSidebar(){$('sidebar').classList.remove('on');$('overlay').classList.remove('on')}
+function toggleMenu(){$('sidebar').classList.toggle('on');$('overlay').classList.toggle('on');bloq()}
+function closeSidebar(){$('sidebar').classList.remove('on');$('overlay').classList.remove('on');bloq()}
 function buscar(q){
   const t=q.trim().toLowerCase(),box=$('searchResults');
   $('searchClear').classList.toggle('on',!!t);
   if(!t){box.innerHTML='';return}
   const r=productos.filter(p=>[p.nombre,p.descripcion,p.categoria,p.componentes||'',p.marca||''].some(s=>s.toLowerCase().includes(t)));
-  box.innerHTML=r.length?`<div class="sb-t" style="margin-top:6px">Resultados (${r.length})</div>`+r.map(p=>`<div class="sr" onclick="openModal(${p.id});closeSidebar()"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt=""><div><b>${p.nombre}</b><span>${p.agotado?'AGOTADO':fmt(pf(p))}</span></div></div>`).join(''):'<div class="empty">Sin resultados<br><small style="font:300 .72rem Montserrat;color:var(--tx3)">No tenemos ese producto en nuestro catálogo</small></div>';
+  box.innerHTML=r.length?`<div class="sb-t" style="margin-top:6px">Resultados (${r.length})</div>`+r.map(p=>`<div class="sr" onclick="openModal(${p.id});closeSidebar()"><img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="${p.imagenes[0]}" alt=""><div><b>${p.nombre}</b><span>${p.agotado?'AGOTADO':fmt(pf(p))}</span></div></div>`).join(''):'<div class="empty">Sin resultados<br><small style="font:300 .72rem Montserrat;color:var(--tx3)">No tenemos ese producto en nuestro catálogo</small></div>';
 }
+let bt;function buscarD(q){clearTimeout(bt);bt=setTimeout(()=>buscar(q),160)}
 function limpiar(){$('searchInput').value='';buscar('')}
-function entrar(){$('welcome').classList.add('off');$('shop').classList.add('on');scrollTo({top:0})}
+function entrar(){$('welcome').classList.add('off');$('shop').classList.add('on');scrollTo({top:0});setTimeout(()=>{$('welcome').style.display='none'},900)}
+function bloq(){document.body.classList.toggle('lock',!!document.querySelector('.modal.on,.sidebar.on'))}
 
 /* catálogo */
+function galeria(p,ix){
+  const n=p.imagenes.length;
+  return `<div class="ctrack" onscroll="cdot(this)">${p.imagenes.map((s,k)=>`<div class="cs"><img referrerpolicy="no-referrer" src="${s}" alt="${k?'':p.nombre}" decoding="async" ${ix<4&&!k?'fetchpriority="high"':'loading="lazy"'} onerror="this.style.display='none'"></div>`).join('')}</div>`
+  +(n>1?`<div class="cdots">${p.imagenes.map((_,i)=>`<i class="cd ${i?'':'on'}" onclick="cgo(event,this,${i})"></i>`).join('')}</div>`:'');
+}
+function cdot(t){const i=Math.round(t.scrollLeft/t.clientWidth);t.parentElement.querySelectorAll('.cd').forEach((d,k)=>d.classList.toggle('on',k===i))}
+function cgo(e,d,i){e.stopPropagation();const t=d.closest('.card-img').querySelector('.ctrack');t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
 function render(){
   $('secTitle').textContent=marca?marcas[marca]||marca:titulos[cat];
   $('banSkin').classList.toggle('on',!marca&&cat==='skincare');
   $('banMaq').classList.toggle('on',!marca&&cat==='maquillaje');
   const l=productos.filter(p=>marca?p.marca===marca:cat==='all'||p.categoria===cat);
-  $('grid').innerHTML=l.length?l.map(p=>{
+  $('grid').innerHTML=l.length?l.map((p,ix)=>{
     const ton=(p.variantes||p.opciones)&&!p.agotado,q=!p.agotado&&!ton;
     return `<article class="card ${p.agotado?'ago':''}">
-      <div class="card-img" onclick="openModal(${p.id})">${p.descuento?`<span class="bdg d">-${p.descuento}%</span>`:''}${p.agotado?'<span class="bdg a">Agotado</span>':''}<img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="${p.nombre}" onerror="this.style.display='none'"></div>
+      <div class="card-img" onclick="openModal(${p.id})">${p.descuento?`<span class="bdg d">-${p.descuento}%</span>`:''}${p.agotado?'<span class="bdg a">Agotado</span>':''}${galeria(p,ix)}</div>
       <div class="card-top"><h3>${p.nombre}</h3><div class="precio">${precioHTML(p)}</div></div>
       <p class="desc">${p.descripcion.substring(0,100)}${p.descripcion.length>100?'...':''}</p>
       <div class="acts">${q?`<div class="qty"><button onclick="qty(${p.id},-1)" aria-label="Menos">−</button><span id="q${p.id}">1</span><button onclick="qty(${p.id},1)" aria-label="Más">+</button></div>`:''}
@@ -430,8 +466,8 @@ function actualizar(){
   $('cartTotal').textContent=t.toLocaleString('es-CO');
   $('cartItems').innerHTML=carrito.length?carrito.map(i=>`<div class="ci"><div><b>${i.nombre}</b>${i.variante?`<em>${i.variante}</em>`:''}<small>${fmt(i.precioFinal)} c/u</small></div><div class="qty"><button onclick="cambiar(${i.id},'${i.variante||''}',-1)">−</button><span>${i.cantidad}</span><button onclick="cambiar(${i.id},'${i.variante||''}',1)">+</button></div></div>`).join(''):'<p class="vacio">Tu carrito está vacío</p>';
 }
-function openCart(){$('cartModal').classList.add('on')}
-function closeCart(){$('cartModal').classList.remove('on')}
+function openCart(){$('cartModal').classList.add('on');bloq()}
+function closeCart(){$('cartModal').classList.remove('on');bloq()}
 
 /* modal de producto */
 function openModal(id){
@@ -442,22 +478,22 @@ function openModal(id){
   $('mDesc').innerHTML=p.descripcion+(p.componentes?`<br><br><b>Componentes activos:</b><br>${p.componentes}`:'');
   $('mPrice').innerHTML=p.opciones?fmt(p.opciones[0].precio):precioHTML(p);
   $('vSel').style.display=(p.variantes||p.opciones)?'block':'none';$('vl').textContent=p.opciones?'Escoge tu opción de compra':'Escoge tu tono';
-  $('vOpts').innerHTML=p.opciones?p.opciones.map((o,i)=>`<div class="vopt ${i?'':'on'}" onclick="elegirVar('${o.nombre}',this)">${o.nombre}<br><b>${fmt(o.precio)}</b></div>`).join(''):(p.variantes||[]).map((v,i)=>{
+  $('vOpts').innerHTML=p.opciones?p.opciones.map((o,i)=>`<div class="vopt ${i?'':'on'}" onclick="elegirVar('${o.nombre}',this)"><span>${o.nombre}</span><span class="op">${fmt(o.precio)}</span></div>`).join(''):(p.variantes||[]).map((v,i)=>{
     const l=v.toLowerCase(),c=l.includes('rosa')?'#E8B5B5':l.includes('toasty')?'#C28C7A':l.includes('that girl')?'#E5A5A5':l.includes('gris')?'#C9C9C9':'';
-    return `<div class="vopt ${i?'':'on'}" onclick="elegirVar('${v}',this)">${c?`<span class="vc" style="background:${c}"></span>`:''}${v}</div>`}).join('');
+    return `<div class="vopt ${i?'':'on'}" onclick="elegirVar('${v}',this)"><span>${c?`<span class="vc" style="background:${c}"></span>`:''}${v}</span></div>`}).join('');
   total=p.imagenes.length;
-  $('track').innerHTML=p.imagenes.map(s=>`<div class="slide"><img referrerpolicy="no-referrer" src="${s}" alt="${p.nombre}" onerror="this.style.display='none'"></div>`).join('');
+  $('track').innerHTML=p.imagenes.map((s,i)=>`<div class="slide"><img referrerpolicy="no-referrer" decoding="async" ${i?'loading="lazy"':''} src="${s}" alt="${p.nombre}" onerror="this.style.display='none'"></div>`).join('');
   $('dots').innerHTML=total>1?p.imagenes.map((_,i)=>`<div class="dot ${i?'':'on'}" onclick="ir(${i})"></div>`).join(''):'';
   $('prevB').style.display=$('nextB').style.display=total>1?'block':'none';
   $('tkBtn').style.display=p.tiktok?'flex':'none';if(p.tiktok)$('tkBtn').href=p.tiktok;
   $('vdBtn').style.display=p.video?'flex':'none';if(p.video)$('vdBtn').href=p.video;
   const b=$('mAdd');b.disabled=!!p.agotado;b.textContent=p.agotado?'Agotado':'Agregar al Carrito';
-  ir(0);$('pModal').classList.add('on');
+  ir(0);$('pModal').classList.add('on');bloq();
 }
 function elegirVar(v,el){vSel=v;document.querySelectorAll('.vopt').forEach(o=>o.classList.remove('on'));el.classList.add('on');if(pActual&&pActual.opciones)$('mPrice').innerHTML=fmt(pActual.opciones.find(o=>o.nombre===v).precio)}
 function ir(i){slide=i;$('track').style.transform=`translateX(-${i*100}%)`;document.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k===i))}
 function mover(d){ir((slide+d+total)%total)}
-function closeModal(){$('pModal').classList.remove('on');pActual=null}
+function closeModal(){$('pModal').classList.remove('on');pActual=null;bloq()}
 function addModal(){if(pActual){agregar(pActual.id,vSel,1);closeModal()}}
 
 /* whatsapp */
@@ -472,6 +508,13 @@ function sendWhatsApp(){
 /* init */
 $('marcasMenu').innerHTML=[...new Set(productos.filter(p=>p.categoria==='skincare').map(p=>p.marca))].map(m=>`<a onclick="filtrarMarca('${m}');toggleMenu()">${marcas[m]||m}</a>`).join('');
 render();actualizar();
+(()=>{const g=$('grid');
+  const pre=e=>{const c=e.target.closest&&e.target.closest('.card-img');if(c&&!c.dataset.pre){c.dataset.pre=1;c.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager'})}};
+  g.addEventListener('pointerover',pre,{passive:true});g.addEventListener('touchstart',pre,{passive:true});
+  let tx=0;const car=document.querySelector('.car');
+  car.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  car.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40&&total>1)mover(d<0?1:-1)},{passive:true});
+})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSidebar();closeCart();closeModal()}});
 </script>
 </body>
