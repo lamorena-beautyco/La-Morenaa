@@ -217,6 +217,89 @@ footer .star{--s:16px}
 .vopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;padding:14px 16px;line-height:1.3}
 .vopt .op{font-weight:600;font-size:.84rem;color:var(--dorado)}
 .vopt.on .op{color:var(--tx)}
+
+/* ======= NAVIDAD: INICIO (todo lo navideño vive entre estos marcadores) ======= */
+.xmas{display:none}
+body.navidad .xmas{display:block}
+body.navidad .norm{display:none}
+.nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.nieve i{position:absolute;top:-12px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.8);animation:caer var(--d) linear var(--t) infinite;will-change:transform}
+.nieve.pausa i{animation-play-state:paused}
+@keyframes caer{to{transform:translate3d(var(--x),var(--h),0)}}
+.luces{position:absolute;top:0;left:0;right:0;height:26px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='26'%3E%3Cpath d='M0 3Q28 17 56 3Q84 17 112 3Q140 17 168 3Q196 17 224 3' fill='none' stroke='%23B8935A' stroke-width='1.4'/%3E%3Cg stroke='%23B8935A' stroke-opacity='.4'%3E%3Crect x='26.5' y='9' width='3' height='4' fill='%23B8935A' stroke='none'/%3E%3Ccircle cx='28' cy='16' r='4.5' fill='%23FFE27A'/%3E%3Crect x='82.5' y='9' width='3' height='4' fill='%23B8935A' stroke='none'/%3E%3Ccircle cx='84' cy='16' r='4.5' fill='%23F4A6B7'/%3E%3Crect x='138.5' y='9' width='3' height='4' fill='%23B8935A' stroke='none'/%3E%3Ccircle cx='140' cy='16' r='4.5' fill='%23FFF8D9'/%3E%3Crect x='194.5' y='9' width='3' height='4' fill='%23B8935A' stroke='none'/%3E%3Ccircle cx='196' cy='16' r='4.5' fill='%23E8D5B0'/%3E%3C/g%3E%3C/svg%3E") repeat-x;animation:brillo 2.6s ease-in-out infinite}
+@keyframes brillo{50%{filter:brightness(1.15) saturate(1.1)}}
+.bola{position:absolute;top:var(--h);left:var(--x);width:var(--s);height:var(--s);border-radius:50%;z-index:3;background:radial-gradient(circle at 32% 28%,#fff 0 7%,var(--c) 8%);box-shadow:inset -4px -6px 10px rgba(44,38,32,.12),0 6px 14px rgba(44,38,32,.2);transform-origin:50% calc(var(--h)*-1);animation:balanceo 4.5s ease-in-out infinite;pointer-events:none}
+.bola::before{content:'';position:absolute;left:50%;bottom:100%;width:1px;height:var(--h);background:var(--dorado)}
+.bola::after{content:'';position:absolute;left:50%;top:-5px;transform:translateX(-50%);width:10px;height:7px;border-radius:2px;background:var(--dorado)}
+@keyframes balanceo{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.xw{font:italic 500 1.25rem 'Cormorant Garamond',serif;color:var(--dorado);letter-spacing:2px;margin-bottom:6px}
+.welcome .nieve{z-index:0}
+body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3),rgba(44,38,32,.55))}
+.hx{text-align:center}
+.hx .xeb{font-size:.7rem;letter-spacing:6px;text-transform:uppercase;font-weight:500;color:var(--pollito);margin-bottom:10px}
+.hx h1{font:italic 500 clamp(2.6rem,8vw,5.2rem)/1.02 'Cormorant Garamond',serif;letter-spacing:1px;margin-bottom:14px;text-shadow:0 2px 20px rgba(44,38,32,.4)}
+.hx h1 em{color:var(--pollito)}
+.hx .sub{font-size:.95rem;margin-bottom:22px}
+.hx .sub b{color:var(--pollito);font-weight:600}
+.hx .cuenta{display:block;margin-top:16px;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;opacity:.92}
+.xsec{position:relative;max-width:1244px;width:calc(100% - 56px);margin:48px auto 0;padding:64px 28px 38px;border-radius:28px;background:linear-gradient(180deg,#fff 0%,var(--pollito-suave) 100%);border:1px solid var(--pollito-claro);overflow:hidden;scroll-margin-top:76px;box-shadow:0 18px 50px rgba(184,137,126,.16)}
+.xhead{position:relative;z-index:3;text-align:center;max-width:660px;margin:0 auto 34px}
+.xhead .xeb{font-size:.66rem;letter-spacing:6px;text-transform:uppercase;color:var(--dorado);font-weight:500;margin-bottom:10px}
+.xhead h2{font:italic 500 clamp(2.2rem,6vw,3.6rem)/1.05 'Cormorant Garamond',serif;margin-bottom:12px}
+.xhead h2 em{white-space:nowrap;font-style:italic;background:linear-gradient(transparent 62%,var(--pollito) 62% 92%,transparent 92%);padding:0 6px}
+.xhead .lead{font-size:.88rem;color:var(--tx2)}
+.xgrid{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.xc{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--pollito-claro);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(184,137,126,.15);isolation:isolate}
+.xc.in{transition:transform .35s,box-shadow .35s,opacity .7s;transition-delay:0s}
+.xc:hover{transform:translateY(-6px);box-shadow:0 20px 46px rgba(184,137,126,.28)}
+.xc::after{content:'';position:absolute;top:0;bottom:0;left:-130%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);transition:left .9s;pointer-events:none;z-index:5}
+.xc:hover::after{left:160%}
+.xtop{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 35%,#fff 0,var(--rosa) 72%);overflow:hidden}
+.xtop::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 22%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 72% 84%,var(--pollito) 0 3px,transparent 4px),radial-gradient(circle at 18% 80%,#fff 0 2px,transparent 3px),radial-gradient(circle at 50% 10%,var(--pollito) 0 2px,transparent 3px)}
+.xnum{position:absolute;top:12px;left:12px;z-index:4;background:#fff;border-radius:20px;padding:4px 12px;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:var(--tx2);box-shadow:0 2px 8px var(--sombra)}
+.xsello{position:absolute;top:10px;right:10px;z-index:4;width:58px;height:58px;border-radius:50%;background:var(--pollito);outline:2px dashed var(--dorado);outline-offset:-5px;display:grid;place-content:center;text-align:center;line-height:1;transform:rotate(8deg);box-shadow:0 4px 12px rgba(184,137,126,.3)}
+.xsello b{font:700 .95rem 'Montserrat',sans-serif;color:var(--tx)}
+.xsello small{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;font-weight:500}
+.xcol{position:absolute;inset:0}
+.xph{position:absolute;width:var(--w);aspect-ratio:1;border:4px solid #fff;border-radius:16px;overflow:hidden;background:var(--marfil);box-shadow:0 8px 18px rgba(44,38,32,.18);transform:rotate(var(--r));transition:transform .45s;cursor:pointer}
+.xph::before{content:'◆';position:absolute;inset:0;display:grid;place-items:center;color:var(--dorado-claro);font-size:2rem}
+.xph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xc:hover .xph{transform:rotate(var(--r)) translateY(-5px) scale(1.04)}
+.xn3 .xph:nth-child(1){--w:40%;left:6%;top:20%;--r:-7deg}
+.xn3 .xph:nth-child(2){--w:42%;left:29%;top:34%;--r:3deg;z-index:2}
+.xn3 .xph:nth-child(3){--w:38%;right:6%;top:18%;--r:8deg}
+.xn2 .xph:nth-child(1){--w:46%;left:8%;top:18%;--r:-6deg}
+.xn2 .xph:nth-child(2){--w:46%;right:8%;top:26%;--r:6deg;z-index:2}
+.xbody{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}
+.xlema{display:block;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:500}
+.xc h3{font:italic 500 1.6rem/1.1 'Cormorant Garamond',serif;margin:6px 0 8px}
+.xdesc{font-size:.78rem;color:var(--tx2);line-height:1.65;margin-bottom:14px}
+.xinc{list-style:none;border-top:1px dashed var(--arena);padding-top:10px;margin-bottom:16px}
+.xinc li{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+.xinc img{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--marfil);flex-shrink:0}
+.xinc span{flex:1;font-size:.72rem;line-height:1.3;color:var(--tx)}
+.xinc em{font-style:normal;font-size:.7rem;color:var(--tx3);white-space:nowrap}
+.xinc li:hover span{color:var(--dorado)}
+.xpr{margin-top:auto;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.xhab{font-size:.68rem;color:var(--tx3);letter-spacing:1px}
+.xhab s{font-size:.95rem;margin-left:4px}
+.xpr b{font:600 2rem 'Cormorant Garamond',serif;color:var(--rojo);line-height:1}
+.xahorro{align-self:flex-start;margin:8px 0 16px;background:var(--pollito-suave);border:1px dashed var(--dorado);border-radius:20px;padding:3px 12px;font-size:.66rem;font-weight:500}
+.xbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:var(--pollito);color:var(--tx);border:1px solid var(--tx);border-radius:40px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:.3s}
+.xbtn svg{width:17px;height:17px}
+.xbtn:hover,.xbtn.ok{background:var(--tx);color:var(--pollito)}
+.xbtn:disabled{background:var(--arena);color:var(--tx3);border-color:var(--arena);cursor:not-allowed}
+.xfoot{position:relative;z-index:3;text-align:center;margin-top:34px}
+.xfoot p{font:italic 500 1.35rem 'Cormorant Garamond',serif;margin-bottom:14px}
+.xfoot .pill{display:inline-block;text-decoration:none}
+.xfoot small{display:block;margin-top:14px;font-size:.66rem;color:var(--tx3);letter-spacing:1px}
+@media(max-width:1100px){.xgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.xsec{width:calc(100% - 32px);padding:58px 16px 30px;margin-top:36px;border-radius:22px}body.navidad .bola.bx{display:none}}
+@media(min-width:641px){.xlema{min-height:2.6em}}
+@media(max-width:640px){body.navidad .hero>.star{display:none}.xgrid{grid-template-columns:1fr;gap:20px}.xbody{padding:18px}.hx .sub{font-size:.88rem}}
+/* ======= NAVIDAD: FIN ======= */
 </style>
 </head>
 <body>
@@ -252,7 +335,9 @@ footer .star{--s:16px}
   <i class="star" style="position:absolute;top:20%;right:16%;--s:34px;--c:var(--rosa-medio);animation-delay:-1s"></i>
   <i class="star" style="position:absolute;bottom:16%;left:20%;--s:30px;--c:var(--dorado-claro);animation-delay:-2s"></i>
   <i class="star" style="position:absolute;bottom:12%;right:14%;--s:46px;--c:var(--pollito);animation-delay:-3s"></i>
+  <div class="nieve xmas"></div>
   <div class="w-in">
+    <p class="xmas xw">✦ Navidad en La Morena ✦</p>
     <small>Beauty Co.</small>
     <h1>Lamorena</h1>
     <p>Descubre la magia del <strong>Skincare Coreano</strong> y el <strong>maquillaje profesional</strong> que transformará tu rutina de belleza. Seleccionamos los mejores productos de K-Beauty y marcas premium para que luzcas radiante todos los días.</p>
@@ -290,12 +375,44 @@ footer .star{--s:16px}
     <i class="star" style="position:absolute;top:34%;right:12%;--s:42px;--c:var(--pollito);animation-delay:-2s"></i>
     <i class="star" style="position:absolute;bottom:22%;left:10%;--s:34px;--c:var(--dorado-claro);animation-delay:-3s"></i>
     <i class="star" style="position:absolute;bottom:14%;right:30%;--s:30px;--c:var(--rosa-profundo);animation-delay:-4s"></i>
-    <div class="hero-t">
+    <div class="hero-t norm">
       <p>Bienvenida a Lamorena</p>
       <h1>Define tu brillo.</h1>
       <button class="pill" onclick="document.getElementById('sec').scrollIntoView({behavior:'smooth'})">Comprar ahora</button>
     </div>
+    <!-- NAVIDAD:INICIO -->
+    <div class="luces xmas"></div>
+    <div class="nieve xmas"></div>
+    <i class="bola xmas" style="--c:#F4A6B7;--s:30px;--h:52px;--x:5%"></i>
+    <i class="bola xmas" style="--c:#FFE27A;--s:38px;--h:84px;--x:11%;animation-delay:-1.4s"></i>
+    <i class="bola bx xmas" style="--c:#FFF1B0;--s:30px;--h:60px;--x:88%;animation-delay:-.7s"></i>
+    <i class="bola bx xmas" style="--c:#F4A6B7;--s:40px;--h:96px;--x:93%;animation-delay:-2.2s"></i>
+    <div class="hero-t hx xmas">
+      <p class="xeb">✦ Navidad en La Morena ✦</p>
+      <h1>Regala <em>brillo</em><br>esta Navidad</h1>
+      <p class="sub">4 combos de skincare coreano desde <b id="xDesde"></b></p>
+      <button class="pill" onclick="irCombos()">Ver combos navideños</button>
+      <small class="cuenta" id="cuenta"></small>
+    </div>
+    <!-- NAVIDAD:FIN -->
   </section>
+  <!-- NAVIDAD:INICIO -->
+  <section class="xmas xsec" id="navidad" aria-labelledby="xTit">
+    <div class="luces"></div>
+    <div class="nieve"></div>
+    <div class="xhead">
+      <p class="xeb">✦ Edición navideña ✦</p>
+      <h2 id="xTit">Navidad en <em>La Morena</em></h2>
+      <p class="lead">Cuatro combos de skincare coreano para regalar (y regalarte). Rutinas pensadas para combinar, con precio especial de temporada.</p>
+    </div>
+    <div class="xgrid" id="xGrid"></div>
+    <div class="xfoot">
+      <p>¿Quieres armar tu propio regalo?</p>
+      <a class="pill" href="https://wa.me/573332267596?text=%C2%A1Hola%20Lamorena!%20Quiero%20armar%20un%20regalo%20de%20Navidad" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <small>Combos sujetos a disponibilidad de los productos.</small>
+    </div>
+  </section>
+  <!-- NAVIDAD:FIN -->
 
   <div class="wrap">
     <section class="sec" id="sec">
@@ -464,7 +581,7 @@ function actualizar(){
   const n=carrito.reduce((s,i)=>s+i.cantidad,0),t=carrito.reduce((s,i)=>s+i.precioFinal*i.cantidad,0);
   const c=$('cartCount');c.textContent=n;c.style.display=n?'grid':'none';
   $('cartTotal').textContent=t.toLocaleString('es-CO');
-  $('cartItems').innerHTML=carrito.length?carrito.map(i=>`<div class="ci"><div><b>${i.nombre}</b>${i.variante?`<em>${i.variante}</em>`:''}<small>${fmt(i.precioFinal)} c/u</small></div><div class="qty"><button onclick="cambiar(${i.id},'${i.variante||''}',-1)">−</button><span>${i.cantidad}</span><button onclick="cambiar(${i.id},'${i.variante||''}',1)">+</button></div></div>`).join(''):'<p class="vacio">Tu carrito está vacío</p>';
+  $('cartItems').innerHTML=carrito.length?carrito.map(i=>`<div class="ci"><div><b>${i.nombre}</b>${i.variante?`<em>${i.variante}</em>`:''}${i.incluye?`<small>Incluye: ${i.incluye}</small>`:''}<small>${fmt(i.precioFinal)} c/u</small></div><div class="qty"><button onclick="cambiar(${i.id},'${i.variante||''}',-1)">−</button><span>${i.cantidad}</span><button onclick="cambiar(${i.id},'${i.variante||''}',1)">+</button></div></div>`).join(''):'<p class="vacio">Tu carrito está vacío</p>';
 }
 function openCart(){$('cartModal').classList.add('on');bloq()}
 function closeCart(){$('cartModal').classList.remove('on');bloq()}
@@ -500,14 +617,58 @@ function addModal(){if(pActual){agregar(pActual.id,vSel,1);closeModal()}}
 function sendWhatsApp(){
   if(!carrito.length){alert('Tu carrito está vacío');return}
   let m="¡Hola Lamorena Beauty Co.! Quiero hacer el siguiente pedido:\n\n";
-  carrito.forEach(i=>{m+=`• ${i.cantidad}x ${i.nombre}${i.variante?` (${i.variante})`:''} — ${fmt(i.precioFinal*i.cantidad)}\n`});
+  carrito.forEach(i=>{m+=`• ${i.cantidad}x ${i.nombre}${i.variante?` (${i.variante})`:''}${i.incluye?` [incluye: ${i.incluye}]`:''} — ${fmt(i.precioFinal*i.cantidad)}\n`});
   m+=`\nTOTAL: ${fmt(carrito.reduce((s,i)=>s+i.precioFinal*i.cantidad,0))}\n\nPor favor confirmar disponibilidad y método de envío. ¡Gracias!`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank');
 }
 
+/* ======= NAVIDAD: INICIO ======= */
+const NAVIDAD=true;     // ← pon false para quitar TODA la temática navideña (el resto de la tienda no cambia)
+const DESC_COMBO=0.08;  // descuento extra del combo sobre la suma de los precios actuales de sus productos
+const combos=[
+ {id:9001,nombre:'Nochebuena Radiante',lema:'Luminosidad + hidratación',items:[5,24,26],desc:'Una ampolla iluminadora con niacinamida y vitamina C, más dos mascarillas que hidratan y calman. Ideal para estrenar piel en las fiestas.'},
+ {id:9002,nombre:'Santa Glow',lema:'Protege de día, repara de noche',items:[1,25],desc:'Bloqueador SPF 50+ de textura ligera para el día y mascarilla de colágeno que actúa mientras duermes.'},
+ {id:9003,nombre:'Piel de Nieve',lema:'Poros y brotes bajo control',items:[4,30],desc:'Ampolla que controla el exceso de sebo y matifica, más parches de hidrocoloide para cubrir y cuidar los brotes.'},
+ {id:9004,nombre:'Regalo de Reyes',lema:'Limpieza + calma',items:[9,6],desc:'Limpiador de bajo pH que no reseca y ampolla de alivio intensivo que calma rojeces. El regalo perfecto para piel sensible.'}
+];
+const redondear=n=>Math.round(n/500)*500;
+function infoCombo(c){const ps=c.items.map(id=>productos.find(p=>p.id===id)),reg=ps.reduce((s,p)=>s+pf(p),0),promo=redondear(reg*(1-DESC_COMBO));
+  return{ps,reg,promo,ahorro:reg-promo,pct:Math.round((1-promo/reg)*100),ok:ps.every(p=>!p.agotado)}}
+function renderCombos(){
+  const regalo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 7 8 6 8 4.5S10 3 12 7zM12 7c2 0 4-1 4-2.5S14 3 12 7z"/></svg>';
+  $('xGrid').innerHTML=combos.map((c,n)=>{const f=infoCombo(c);
+    const fotos=f.ps.map(p=>`<div class="xph" onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="${p.nombre}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`).join('');
+    const lista=f.ps.map(p=>`<li onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span>${p.nombre}</span><em>${fmt(pf(p))}</em></li>`).join('');
+    return `<article class="xc rv" style="--i:${n}"><div class="xtop xn${f.ps.length}"><span class="xnum">Combo 0${n+1}</span><span class="xsello"><b>-${f.pct}%</b><small>dto.</small></span><div class="xcol">${fotos}</div></div><div class="xbody"><span class="xlema">${c.lema}</span><h3>${c.nombre}</h3><p class="xdesc">${c.desc}</p><ul class="xinc">${lista}</ul><div class="xpr"><span class="xhab">Habitual <s>${fmt(f.reg)}</s></span><b>${fmt(f.promo)}</b></div><span class="xahorro">Ahorras ${fmt(f.ahorro)}</span><button class="xbtn" ${f.ok?'':'disabled'} onclick="agregarCombo(${c.id},this)">${f.ok?regalo+'Agregar combo':'No disponible'}</button></div></article>`}).join('');
+}
+function agregarCombo(id,btn){const c=combos.find(x=>x.id===id),f=infoCombo(c);if(!f.ok)return;
+  const it=carrito.find(i=>i.id===id);
+  if(it)it.cantidad++;else carrito.push({id,nombre:'Combo '+c.nombre,cantidad:1,variante:null,precioFinal:f.promo,incluye:f.ps.map(p=>p.nombre).join(' + ')});
+  actualizar();
+  if(btn){const t=btn.innerHTML;btn.textContent='✓ Agregado';btn.classList.add('ok');setTimeout(()=>{btn.innerHTML=t;btn.classList.remove('ok')},1300)}}
+function irCombos(){$('navidad').scrollIntoView({behavior:'smooth'})}
+function nevar(el,n){const h=(el.offsetHeight||600)+30;
+  el.innerHTML=Array.from({length:n},()=>`<i style="--l:${(Math.random()*100).toFixed(1)}%;--s:${(3+Math.random()*5).toFixed(1)}px;--d:${(7+Math.random()*8).toFixed(1)}s;--t:${(-Math.random()*12).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px;--h:${h}px"></i>`).join('')}
+function cuentaNavidad(){const n=new Date(),hoy=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=Math.round((new Date(n.getFullYear(),11,25)-hoy)/864e5);
+  $('cuenta').textContent=d>1?`Faltan ${d} días para Navidad`:d===1?'Mañana es Navidad':d===0?'¡Feliz Navidad!':''}
+function navidad(){
+  document.body.classList.add('navidad');
+  const t=document.querySelector('.ticker div');
+  if(t){const sp=[...t.children],g=sp.slice(0,sp.length/2).map(e=>e.outerHTML).join('');t.innerHTML=('<span>✦ Navidad en La Morena</span><span>◆</span><span>Combos de skincare coreano</span><span>◆</span>'+g).repeat(2)}
+  renderCombos();
+  $('xDesde').textContent=fmt(Math.min(...combos.map(c=>infoCombo(c).promo)));
+  cuentaNavidad();
+  const movil=matchMedia('(max-width:640px)').matches;
+  document.querySelectorAll('.nieve').forEach(el=>nevar(el,movil?9:16));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(x.classList.contains('nieve'))x.classList.toggle('pausa',!e.isIntersecting);else if(e.isIntersecting){x.classList.add('in');io.unobserve(x)}}),{threshold:.12});
+  document.querySelectorAll('.nieve,.rv').forEach(el=>io.observe(el));
+}
+/* ======= NAVIDAD: FIN ======= */
+
 /* init */
 $('marcasMenu').innerHTML=[...new Set(productos.filter(p=>p.categoria==='skincare').map(p=>p.marca))].map(m=>`<a onclick="filtrarMarca('${m}');toggleMenu()">${marcas[m]||m}</a>`).join('');
 render();actualizar();
+if(NAVIDAD)navidad();
 (()=>{const g=$('grid');
   const pre=e=>{const c=e.target.closest&&e.target.closest('.card-img');if(c&&!c.dataset.pre){c.dataset.pre=1;c.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager'})}};
   g.addEventListener('pointerover',pre,{passive:true});g.addEventListener('touchstart',pre,{passive:true});
