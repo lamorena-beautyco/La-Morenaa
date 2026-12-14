@@ -280,7 +280,8 @@ body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3
 .xinc li{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
 .xinc img{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--marfil);flex-shrink:0}
 .xinc span{flex:1;font-size:.72rem;line-height:1.3;color:var(--tx)}
-.xinc em{font-style:normal;font-size:.7rem;color:var(--tx3);white-space:nowrap}
+.xinc em{font-style:normal;font-size:.7rem;color:var(--tx2);white-space:nowrap;text-align:right}
+.xinc em s{color:var(--tx3);margin-right:5px;font-size:.66rem}
 .xinc li:hover span{color:var(--dorado)}
 .xpr{margin-top:auto;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
 .xhab{font-size:.68rem;color:var(--tx3);letter-spacing:1px}
@@ -403,7 +404,7 @@ body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3
     <div class="xhead">
       <p class="xeb">✦ Edición navideña ✦</p>
       <h2 id="xTit">Navidad en <em>La Morena</em></h2>
-      <p class="lead">Cuatro combos de skincare coreano para regalar (y regalarte). Rutinas pensadas para combinar, con precio especial de temporada.</p>
+      <p class="lead">Cuatro combos de skincare coreano para regalar (y regalarte). Rutinas pensadas para combinar, con los mismos precios en promoción de la tienda.</p>
     </div>
     <div class="xgrid" id="xGrid"></div>
     <div class="xfoot">
@@ -624,22 +625,22 @@ function sendWhatsApp(){
 
 /* ======= NAVIDAD: INICIO ======= */
 const NAVIDAD=true;     // ← pon false para quitar TODA la temática navideña (el resto de la tienda no cambia)
-const DESC_COMBO=0.08;  // descuento extra del combo sobre la suma de los precios actuales de sus productos
+// El combo NO tiene descuento propio: su precio es la suma de los precios ACTUALES de cada producto.
+// El ahorro sale solo de los productos que ya tienen descuento en la tienda (precio antes vs. precio ahora).
 const combos=[
- {id:9001,nombre:'Nochebuena Radiante',lema:'Luminosidad + hidratación',items:[5,24,26],desc:'Una ampolla iluminadora con niacinamida y vitamina C, más dos mascarillas que hidratan y calman. Ideal para estrenar piel en las fiestas.'},
- {id:9002,nombre:'Santa Glow',lema:'Protege de día, repara de noche',items:[1,25],desc:'Bloqueador SPF 50+ de textura ligera para el día y mascarilla de colágeno que actúa mientras duermes.'},
- {id:9003,nombre:'Piel de Nieve',lema:'Poros y brotes bajo control',items:[4,30],desc:'Ampolla que controla el exceso de sebo y matifica, más parches de hidrocoloide para cubrir y cuidar los brotes.'},
- {id:9004,nombre:'Regalo de Reyes',lema:'Limpieza + calma',items:[9,6],desc:'Limpiador de bajo pH que no reseca y ampolla de alivio intensivo que calma rojeces. El regalo perfecto para piel sensible.'}
+ {id:9001,nombre:'Santa Glow',lema:'Protege de día, repara de noche',items:[2,25],desc:'Bloqueador Skin1004 SPF 50 de textura ligera y sin rastro blanco para el día, y mascarilla de colágeno que actúa mientras duermes.'},
+ {id:9002,nombre:'Piel de Nieve',lema:'Protección + brotes bajo control',items:[1,30],desc:'Bloqueador Mixsoon SPF 50+ que hidrata y calma, más parches de hidrocoloide para cubrir y cuidar los brotes.'},
+ {id:9003,nombre:'Nochebuena Radiante',lema:'Luminosidad + hidratación',items:[24,5,26],desc:'Una ampolla iluminadora con niacinamida y vitamina C, más dos mascarillas que hidratan y calman. Ideal para estrenar piel en las fiestas.'},
+ {id:9004,nombre:'Regalo de Reyes',lema:'Limpieza + mascarilla de colágeno',items:[9,24],desc:'Limpiador de bajo pH que limpia sin resecar y mascarilla de hidrogel con bio-colágeno que hidrata y mejora la elasticidad. Un ritual para regalar.'}
 ];
-const redondear=n=>Math.round(n/500)*500;
-function infoCombo(c){const ps=c.items.map(id=>productos.find(p=>p.id===id)),reg=ps.reduce((s,p)=>s+pf(p),0),promo=redondear(reg*(1-DESC_COMBO));
-  return{ps,reg,promo,ahorro:reg-promo,pct:Math.round((1-promo/reg)*100),ok:ps.every(p=>!p.agotado)}}
+function infoCombo(c){const ps=c.items.map(id=>productos.find(p=>p.id===id)),reg=ps.reduce((s,p)=>s+p.precio,0),promo=ps.reduce((s,p)=>s+pf(p),0);
+  return{ps,reg,promo,ahorro:reg-promo,pct:Math.round((reg-promo)/reg*100),ok:ps.every(p=>!p.agotado)}}
 function renderCombos(){
   const regalo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 7 8 6 8 4.5S10 3 12 7zM12 7c2 0 4-1 4-2.5S14 3 12 7z"/></svg>';
   $('xGrid').innerHTML=combos.map((c,n)=>{const f=infoCombo(c);
     const fotos=f.ps.map(p=>`<div class="xph" onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="${p.nombre}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`).join('');
-    const lista=f.ps.map(p=>`<li onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span>${p.nombre}</span><em>${fmt(pf(p))}</em></li>`).join('');
-    return `<article class="xc rv" style="--i:${n}"><div class="xtop xn${f.ps.length}"><span class="xnum">Combo 0${n+1}</span><span class="xsello"><b>-${f.pct}%</b><small>dto.</small></span><div class="xcol">${fotos}</div></div><div class="xbody"><span class="xlema">${c.lema}</span><h3>${c.nombre}</h3><p class="xdesc">${c.desc}</p><ul class="xinc">${lista}</ul><div class="xpr"><span class="xhab">Habitual <s>${fmt(f.reg)}</s></span><b>${fmt(f.promo)}</b></div><span class="xahorro">Ahorras ${fmt(f.ahorro)}</span><button class="xbtn" ${f.ok?'':'disabled'} onclick="agregarCombo(${c.id},this)">${f.ok?regalo+'Agregar combo':'No disponible'}</button></div></article>`}).join('');
+    const lista=f.ps.map(p=>`<li onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span>${p.nombre}</span><em>${p.precio>pf(p)?`<s>${fmt(p.precio)}</s>`:''}${fmt(pf(p))}</em></li>`).join('');
+    return `<article class="xc rv" style="--i:${n}"><div class="xtop xn${f.ps.length}"><span class="xnum">Combo 0${n+1}</span>${f.ahorro>0?`<span class="xsello"><b>-${f.pct}%</b><small>dto.</small></span>`:''}<div class="xcol">${fotos}</div></div><div class="xbody"><span class="xlema">${c.lema}</span><h3>${c.nombre}</h3><p class="xdesc">${c.desc}</p><ul class="xinc">${lista}</ul><div class="xpr">${f.ahorro>0?`<span class="xhab">Habitual <s>${fmt(f.reg)}</s></span>`:''}<b>${fmt(f.promo)}</b></div>${f.ahorro>0?`<span class="xahorro">Ahorras ${fmt(f.ahorro)}</span>`:''}<button class="xbtn" ${f.ok?'':'disabled'} onclick="agregarCombo(${c.id},this)">${f.ok?regalo+'Agregar combo':'No disponible'}</button></div></article>`}).join('');
 }
 function agregarCombo(id,btn){const c=combos.find(x=>x.id===id),f=infoCombo(c);if(!f.ok)return;
   const it=carrito.find(i=>i.id===id);
