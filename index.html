@@ -240,66 +240,13 @@ body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3
 .hx h1{font:italic 500 clamp(2.6rem,8vw,5.2rem)/1.02 'Cormorant Garamond',serif;letter-spacing:1px;margin-bottom:14px;text-shadow:0 2px 20px rgba(44,38,32,.4)}
 .hx h1 em{color:var(--pollito)}
 .hx .sub{font-size:.95rem;margin-bottom:22px}
-.hx .sub b{color:var(--pollito);font-weight:600}
-.hx .cuenta{display:block;margin-top:16px;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;opacity:.92}
-.xsec{position:relative;max-width:1244px;width:calc(100% - 56px);margin:48px auto 0;padding:64px 28px 38px;border-radius:28px;background:linear-gradient(180deg,#fff 0%,var(--pollito-suave) 100%);border:1px solid var(--pollito-claro);overflow:hidden;scroll-margin-top:76px;box-shadow:0 18px 50px rgba(184,137,126,.16)}
-.xhead{position:relative;z-index:3;text-align:center;max-width:660px;margin:0 auto 34px}
-.xhead .xeb{font-size:.66rem;letter-spacing:6px;text-transform:uppercase;color:var(--dorado);font-weight:500;margin-bottom:10px}
-.xhead h2{font:italic 500 clamp(2.2rem,6vw,3.6rem)/1.05 'Cormorant Garamond',serif;margin-bottom:12px}
-.xhead h2 em{white-space:nowrap;font-style:italic;background:linear-gradient(transparent 62%,var(--pollito) 62% 92%,transparent 92%);padding:0 6px}
-.xhead .lead{font-size:.88rem;color:var(--tx2)}
-.xgrid{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*90ms)}
-.rv.in{opacity:1;transform:none}
-.xc{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--pollito-claro);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(184,137,126,.15);isolation:isolate}
-.xc.in{transition:transform .35s,box-shadow .35s,opacity .7s;transition-delay:0s}
-.xc:hover{transform:translateY(-6px);box-shadow:0 20px 46px rgba(184,137,126,.28)}
-.xc::after{content:'';position:absolute;top:0;bottom:0;left:-130%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);transition:left .9s;pointer-events:none;z-index:5}
-.xc:hover::after{left:160%}
-.xtop{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 35%,#fff 0,var(--rosa) 72%);overflow:hidden}
-.xtop::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 22%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 72% 84%,var(--pollito) 0 3px,transparent 4px),radial-gradient(circle at 18% 80%,#fff 0 2px,transparent 3px),radial-gradient(circle at 50% 10%,var(--pollito) 0 2px,transparent 3px)}
-.xnum{position:absolute;top:12px;left:12px;z-index:4;background:#fff;border-radius:20px;padding:4px 12px;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:var(--tx2);box-shadow:0 2px 8px var(--sombra)}
-.xsello{position:absolute;top:10px;right:10px;z-index:4;width:58px;height:58px;border-radius:50%;background:var(--pollito);outline:2px dashed var(--dorado);outline-offset:-5px;display:grid;place-content:center;text-align:center;line-height:1;transform:rotate(8deg);box-shadow:0 4px 12px rgba(184,137,126,.3)}
-.xsello b{font:700 .95rem 'Montserrat',sans-serif;color:var(--tx)}
-.xsello small{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;font-weight:500}
-.xcol{position:absolute;inset:0}
-.xph{position:absolute;width:var(--w);aspect-ratio:1;border:4px solid #fff;border-radius:16px;overflow:hidden;background:var(--marfil);box-shadow:0 8px 18px rgba(44,38,32,.18);transform:rotate(var(--r));transition:transform .45s;cursor:pointer}
-.xph::before{content:'◆';position:absolute;inset:0;display:grid;place-items:center;color:var(--dorado-claro);font-size:2rem}
-.xph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.xc:hover .xph{transform:rotate(var(--r)) translateY(-5px) scale(1.04)}
-.xn3 .xph:nth-child(1){--w:40%;left:6%;top:20%;--r:-7deg}
-.xn3 .xph:nth-child(2){--w:42%;left:29%;top:34%;--r:3deg;z-index:2}
-.xn3 .xph:nth-child(3){--w:38%;right:6%;top:18%;--r:8deg}
-.xn2 .xph:nth-child(1){--w:46%;left:8%;top:18%;--r:-6deg}
-.xn2 .xph:nth-child(2){--w:46%;right:8%;top:26%;--r:6deg;z-index:2}
-.xbody{display:flex;flex-direction:column;flex:1;padding:20px 20px 22px}
-.xlema{display:block;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--dorado);font-weight:500}
-.xc h3{font:italic 500 1.6rem/1.1 'Cormorant Garamond',serif;margin:6px 0 8px}
-.xdesc{font-size:.78rem;color:var(--tx2);line-height:1.65;margin-bottom:14px}
-.xinc{list-style:none;border-top:1px dashed var(--arena);padding-top:10px;margin-bottom:16px}
-.xinc li{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
-.xinc img{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--marfil);flex-shrink:0}
-.xinc span{flex:1;font-size:.72rem;line-height:1.3;color:var(--tx)}
-.xinc em{font-style:normal;font-size:.7rem;color:var(--tx2);white-space:nowrap;text-align:right}
-.xinc em s{color:var(--tx3);margin-right:5px;font-size:.66rem}
-.xinc li:hover span{color:var(--dorado)}
-.xpr{margin-top:auto;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
-.xhab{font-size:.68rem;color:var(--tx3);letter-spacing:1px}
-.xhab s{font-size:.95rem;margin-left:4px}
-.xpr b{font:600 2rem 'Cormorant Garamond',serif;color:var(--rojo);line-height:1}
-.xahorro{align-self:flex-start;margin:8px 0 16px;background:var(--pollito-suave);border:1px dashed var(--dorado);border-radius:20px;padding:3px 12px;font-size:.66rem;font-weight:500}
-.xbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:var(--pollito);color:var(--tx);border:1px solid var(--tx);border-radius:40px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:.3s}
-.xbtn svg{width:17px;height:17px}
-.xbtn:hover,.xbtn.ok{background:var(--tx);color:var(--pollito)}
-.xbtn:disabled{background:var(--arena);color:var(--tx3);border-color:var(--arena);cursor:not-allowed}
-.xfoot{position:relative;z-index:3;text-align:center;margin-top:34px}
-.xfoot p{font:italic 500 1.35rem 'Cormorant Garamond',serif;margin-bottom:14px}
-.xfoot .pill{display:inline-block;text-decoration:none}
-.xfoot small{display:block;margin-top:14px;font-size:.66rem;color:var(--tx3);letter-spacing:1px}
-@media(max-width:1100px){.xgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){.xsec{width:calc(100% - 32px);padding:58px 16px 30px;margin-top:36px;border-radius:22px}body.navidad .bola.bx{display:none}}
-@media(min-width:641px){.xlema{min-height:2.6em}}
-@media(max-width:640px){body.navidad .hero>.star{display:none}.xgrid{grid-template-columns:1fr;gap:20px}.xbody{padding:18px}.hx .sub{font-size:.88rem}}
+.cuenta-t{display:block;margin-top:22px;font-size:.62rem;letter-spacing:4px;text-transform:uppercase;opacity:.92}
+.cuenta{display:flex!important;justify-content:center;gap:10px;margin-top:10px}
+.cuenta div{min-width:66px;padding:9px 6px 7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:14px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cuenta b{display:block;font:600 1.7rem/1 'Cormorant Garamond',serif;color:var(--pollito);font-variant-numeric:tabular-nums}
+.cuenta span{display:block;margin-top:3px;font-size:.52rem;letter-spacing:2px;text-transform:uppercase}
+@media(max-width:768px){body.navidad .bola.bx{display:none}}
+@media(max-width:640px){body.navidad .hero>.star{display:none}.hx .sub{font-size:.88rem}.cuenta{gap:7px}.cuenta div{min-width:58px}}
 /* ======= NAVIDAD: FIN ======= */
 </style>
 </head>
@@ -389,31 +336,18 @@ body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3
     <i class="bola bx xmas" style="--c:#FFF1B0;--s:30px;--h:60px;--x:88%;animation-delay:-.7s"></i>
     <i class="bola bx xmas" style="--c:#F4A6B7;--s:40px;--h:96px;--x:93%;animation-delay:-2.2s"></i>
     <div class="hero-t hx xmas">
-      <p class="xeb">✦ Navidad en La Morena ✦</p>
-      <h1>Regala <em>brillo</em><br>esta Navidad</h1>
-      <p class="sub">4 combos de skincare coreano desde <b id="xDesde"></b></p>
-      <button class="pill" onclick="irCombos()">Ver combos navideños</button>
-      <small class="cuenta" id="cuenta"></small>
+      <p class="xeb">✦ Feliz Navidad ✦</p>
+      <h1>Define tu <em>brillo</em></h1>
+      <p class="sub">Skincare coreano y maquillaje para estrenar el año</p>
+      <button class="pill" onclick="document.getElementById('sec').scrollIntoView({behavior:'smooth'})">Comprar ahora</button>
+      <small class="cuenta-t" id="cuentaT">Faltan para el Año Nuevo</small>
+      <div class="cuenta" id="cuenta" role="timer">
+        <div><b id="cdD">00</b><span>días</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div>
+      </div>
     </div>
     <!-- NAVIDAD:FIN -->
   </section>
-  <!-- NAVIDAD:INICIO -->
-  <section class="xmas xsec" id="navidad" aria-labelledby="xTit">
-    <div class="luces"></div>
-    <div class="nieve"></div>
-    <div class="xhead">
-      <p class="xeb">✦ Edición navideña ✦</p>
-      <h2 id="xTit">Navidad en <em>La Morena</em></h2>
-      <p class="lead">Cuatro combos de skincare coreano para regalar (y regalarte). Rutinas pensadas para combinar, con los mismos precios en promoción de la tienda.</p>
-    </div>
-    <div class="xgrid" id="xGrid"></div>
-    <div class="xfoot">
-      <p>¿Quieres armar tu propio regalo?</p>
-      <a class="pill" href="https://wa.me/573332267596?text=%C2%A1Hola%20Lamorena!%20Quiero%20armar%20un%20regalo%20de%20Navidad" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-      <small>Combos sujetos a disponibilidad de los productos.</small>
-    </div>
-  </section>
-  <!-- NAVIDAD:FIN -->
+  
 
   <div class="wrap">
     <section class="sec" id="sec">
@@ -478,10 +412,10 @@ body.navidad .hero::before{background:linear-gradient(180deg,rgba(184,137,126,.3
 
 <script>
 const productos=[
-{id:1,nombre:"Bloqueador Solar Mixsoon Bean Sun Serum SPF 50+",descripcion:"Protección SPF 50+ PA++++. Hidrata y calma con textura ligera.",componentes:"Centella Asiática + Ácido Hialurónico",precio:70000,precioFinal:50000,descuento:29,categoria:"skincare",marca:"mixsoon",imagenes:["https://www.flawlesstore.com.co/cdn/shop/files/250121mixsoon42165_1.webp?v=1778707358&width=1000","https://www.flodiaperu.com/cdn/shop/files/IMG-0933.jpg?v=1762540567&width=500"]},
-{id:2,nombre:"Bloqueador Solar Skin1004 Madagascar Centella",descripcion:"Protección SPF 50. Textura ligera, acabado luminoso sin rastro blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:80000,precioFinal:60000,descuento:25,categoria:"skincare",marca:"skin1004",imagenes:["https://i.pinimg.com/736x/da/e0/e1/dae0e17ad0cdf1a6eccc20fab6901e86.jpg","https://chokchokskin.co/cdn/shop/files/61wO9LUfoML._SL1000_c5738525-0821-488f-886f-39fc8dc10a21.jpg?v=1749478189&width=1000","https://www.selfcareskin.com.co/cdn/shop/files/342.png?v=1735968847&width=1000"],tiktok:"https://vt.tiktok.com/ZSbYwnWt5/"},
-{id:24,nombre:"Mascarilla Biodance Bio-Collagen Real Deep Mask",descripcion:"Mascarilla facial de hidrogel con bio-colágeno que se adhiere perfectamente al rostro. Hidrata profundamente, mejora la elasticidad y reduce la apariencia de líneas de expresión. Su textura tipo gel se vuelve transparente al contacto con la piel, permitiendo que los activos penetren de manera efectiva. Ideal para una rutina de autocuidado intensiva.",componentes:"Bio-Colágeno + Ácido Hialurónico",precio:35000,precioFinal:27500,descuento:21,categoria:"skincare",marca:"biodance",video:"https://pin.it/6GXtImIhO",imagenes:["https://i.pinimg.com/736x/ed/56/5d/ed565db2909099a892cd5a2e1037cb4b.jpg","https://i.pinimg.com/736x/42/77/73/42777352254562f57c2010c7aa403b2d.jpg","https://i.pinimg.com/736x/8d/a6/ad/8da6ad3dd2fe44d82d2032f7adc0c854.jpg"]},
-{id:25,nombre:"Mascarilla Medicube Collagen Night Wrapping Mask",descripcion:"Mascarilla nocturna de colágeno que actúa mientras duermes, formando una capa transparente que sella la hidratación y los activos en la piel. Al despertar, la piel se siente más firme, hidratada y con un aspecto renovado. Su fórmula con colágeno y ácido hialurónico ayuda a mejorar la elasticidad y a reducir la apariencia de líneas finas. Ideal para todo tipo de piel, especialmente para pieles maduras o deshidratadas.",componentes:"Colágeno + Ácido Hialurónico",precio:32000,precioFinal:27500,descuento:14,categoria:"skincare",marca:"medicube",video:"https://pin.it/3xQGiYuKz",imagenes:["https://i.pinimg.com/736x/a6/fb/60/a6fb60603604e32f450361678604494b.jpg","https://i.pinimg.com/736x/b0/c1/df/b0c1df78d839bd613f9db8b415c99c94.jpg"]},
+{id:1,nombre:"Bloqueador Solar Mixsoon Bean Sun Serum SPF 50+",descripcion:"Protección SPF 50+ PA++++. Hidrata y calma con textura ligera.",componentes:"Centella Asiática + Ácido Hialurónico",precio:70000,categoria:"skincare",marca:"mixsoon",imagenes:["https://www.flawlesstore.com.co/cdn/shop/files/250121mixsoon42165_1.webp?v=1778707358&width=1000","https://www.flodiaperu.com/cdn/shop/files/IMG-0933.jpg?v=1762540567&width=500"]},
+{id:2,nombre:"Bloqueador Solar Skin1004 Madagascar Centella",descripcion:"Protección SPF 50. Textura ligera, acabado luminoso sin rastro blanco.",componentes:"Centella Asiática + Ácido Hialurónico",precio:80000,categoria:"skincare",marca:"skin1004",imagenes:["https://i.pinimg.com/736x/da/e0/e1/dae0e17ad0cdf1a6eccc20fab6901e86.jpg","https://chokchokskin.co/cdn/shop/files/61wO9LUfoML._SL1000_c5738525-0821-488f-886f-39fc8dc10a21.jpg?v=1749478189&width=1000","https://www.selfcareskin.com.co/cdn/shop/files/342.png?v=1735968847&width=1000"],tiktok:"https://vt.tiktok.com/ZSbYwnWt5/"},
+{id:24,nombre:"Mascarilla Biodance Bio-Collagen Real Deep Mask",descripcion:"Mascarilla facial de hidrogel con bio-colágeno que se adhiere perfectamente al rostro. Hidrata profundamente, mejora la elasticidad y reduce la apariencia de líneas de expresión. Su textura tipo gel se vuelve transparente al contacto con la piel, permitiendo que los activos penetren de manera efectiva. Ideal para una rutina de autocuidado intensiva.",componentes:"Bio-Colágeno + Ácido Hialurónico",precio:35000,precioFinal:30000,descuento:14,categoria:"skincare",marca:"biodance",video:"https://pin.it/6GXtImIhO",imagenes:["https://i.pinimg.com/736x/ed/56/5d/ed565db2909099a892cd5a2e1037cb4b.jpg","https://i.pinimg.com/736x/42/77/73/42777352254562f57c2010c7aa403b2d.jpg","https://i.pinimg.com/736x/8d/a6/ad/8da6ad3dd2fe44d82d2032f7adc0c854.jpg"]},
+{id:25,nombre:"Mascarilla Medicube Collagen Night Wrapping Mask",descripcion:"Mascarilla nocturna de colágeno que actúa mientras duermes, formando una capa transparente que sella la hidratación y los activos en la piel. Al despertar, la piel se siente más firme, hidratada y con un aspecto renovado. Su fórmula con colágeno y ácido hialurónico ayuda a mejorar la elasticidad y a reducir la apariencia de líneas finas. Ideal para todo tipo de piel, especialmente para pieles maduras o deshidratadas.",componentes:"Colágeno + Ácido Hialurónico",precio:32000,precioFinal:28000,descuento:13,categoria:"skincare",marca:"medicube",video:"https://pin.it/3xQGiYuKz",imagenes:["https://i.pinimg.com/736x/a6/fb/60/a6fb60603604e32f450361678604494b.jpg","https://i.pinimg.com/736x/b0/c1/df/b0c1df78d839bd613f9db8b415c99c94.jpg"]},
 {id:3,nombre:"Madagascar Centella Ampoule 30ml",descripcion:"Ampolla calmante con Centella Asiática pura de Madagascar. Hidrata profundamente y refuerza la barrera cutánea.",componentes:"Centella Asiática 100% + Ácido Hialurónico",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://cdn.50-ml.media/media/catalog/product/s/k/skin_1004_centella_ampoule_30_ml_1.jpg","https://i.pinimg.com/736x/11/78/5f/11785f1d7b88264666548a68a92fac5a.jpg"]},
 {id:4,nombre:"Madagascar Centella Poremizing Fresh Ampoule 30ml",descripcion:"Ampolla refrescante con efecto minimizador de poros. Controla el exceso de sebo y matifica la piel.",componentes:"Centella Asiática + Arcilla Rosa + Niacinamida",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://kbeautyforyou.hu/cdn/shop/files/SKIN1004--Madagascar-Centella-Poremizing-Fresh-Ampoule-arcszerum.jpg?v=1752335842","https://i.pinimg.com/736x/7e/78/7f/7e787f55dfa41ba3b4cc81c718dd4a2c.jpg"]},
 {id:5,nombre:"Madagascar Centella Tone Brightening Capsule Ampoule 30ml",descripcion:"Ampolla iluminadora con cápsulas de vitamina que unifican el tono y reducen manchas.",componentes:"Centella Asiática + Niacinamida + Vitamina C",precio:40000,categoria:"skincare",marca:"skin1004",imagenes:["https://harumiglobal.com/cdn/shop/files/DSC08393.jpg?v=1742843925&width=1000","https://i.pinimg.com/736x/cd/ba/4b/cdba4b4431a4a225d2edd3a358c83885.jpg"]},
@@ -496,6 +430,8 @@ const productos=[
 {id:32,nombre:"TAGE Cica Tree Water Jelly Sun Serum (50ml)",descripcion:"Sérum solar en textura de gel acuoso con protección SPF 50+ PA++++. Hidrata y refresca la piel, se absorbe rápido y no deja residuo blanco ni sensación pegajosa, por eso también sirve como base de maquillaje. Contiene más de 50% de agua de árbol de té que ayuda a calmar la piel. Presentación de 50ml.",componentes:"Agua de Árbol de Té + Centella Asiática",precio:65000,categoria:"skincare",marca:"tage",imagenes:["https://i.pinimg.com/1200x/f8/96/0d/f8960da7e0c185af3b3f07c61f114046.jpg","https://i.pinimg.com/736x/f3/6a/52/f36a529edeb5e4f846b4fd72d2489df5.jpg","https://i.pinimg.com/736x/33/ca/3c/33ca3c95cd2350f13e498e80660b8874.jpg"]},
 {id:33,nombre:"SKIN1004 Madagascar Centella Poremizing Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para una rutina completa de cuidado de poros: espuma limpiadora (20ml), tóner (30ml), ampolla (30ml) y crema en gel (30ml). Limpia, ayuda a controlar el exceso de grasa, refina la apariencia de los poros y calma la piel. Ideal para piel grasa o mixta y para llevar a todas partes.",componentes:"Centella Asiática + Sal Rosada del Himalaya",precio:110000,categoria:"skincare",marca:"skin1004",agotado:true,imagenes:["https://www.skin1004.com/cdn/shop/files/skin1004-4-piece-kit-poremizing-travel-kit-1231270778.jpg?v=1775458748&width=1000","https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/49/375/L_g0223337549_000.jpg","https://usskincare2.com/wp-content/uploads/2026/05/img_8318.jpeg"]},
 {id:34,nombre:"SKIN1004 Madagascar Centella Tea-Trica Travel Kit",descripcion:"Kit de viaje con 4 productos en tamaño mini para piel con imperfecciones o irritada: espuma limpiadora BHA (20ml), tóner purificante (30ml), ampolla Relief (30ml) y crema B5 (30ml). Ayuda a calmar la irritación y las rojeces, controlar el exceso de grasa y mantener la piel limpia y equilibrada. Ideal para probar la línea o viajar.",componentes:"Centella Asiática + Árbol de Té",precio:110000,categoria:"skincare",marca:"skin1004",imagenes:["https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit04_png.webp?v=1776223458&width=1000","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit05.jpg?v=1776223458&width=1000","https://chokchokskin.co/cdn/shop/files/SKIN1004_MadagascarCentellaTea-TricaTravelKit02_jpg.webp?v=1776223458&width=1000"]},
+{id:35,nombre:"Medicube Kojic Acid Turmeric Brightening Gel Mask (28 g / 0.98 oz)",descripcion:"Mascarilla de gel que se enfría al contacto y se vuelve transparente a medida que la piel absorbe sus activos. El ácido kójico ayuda a iluminar la piel opaca y a atenuar manchas y tono desigual, mientras el extracto de cúrcuma calma y revitaliza. Con niacinamida, hidrata intensamente y deja la piel fresca, pareja y luminosa. Úsala sobre piel limpia de 10 a 20 minutos y masajea el exceso de esencia.",componentes:"Ácido Kójico + Extracto de Cúrcuma",precio:28000,categoria:"skincare",marca:"medicube",imagenes:["https://i.pinimg.com/736x/af/27/56/af27562e19f4f59d2933ffc9eed23242.jpg","https://i.pinimg.com/736x/63/7b/13/637b13d13cba2aa12fa7b2a1e9eeb101.jpg","https://i.pinimg.com/736x/03/45/20/0345208abb61ba2dba5211f5cae6a22e.jpg"]},
+{id:36,nombre:"Tage Retinal Dual Volume Vita Multi Balm (9g)",descripcion:"Bálsamo en barra con retinal y 6% de Volufiline que ayuda a suavizar líneas finas, mejorar la textura y dar un aspecto más firme y relleno a la piel. Con colágeno, ceramidas y pantenol, nutre y apoya la barrera cutánea, con un acabado luminoso. Úsalo preferiblemente de noche y con protector solar en el día. No recomendado en embarazo o lactancia.",componentes:"Retinal + Volufiline 6%",precio:75000,categoria:"skincare",marca:"tage",imagenes:["https://cafe24img.poxo.com/jolsejolse/web/product/extra/big/202610/a5b70e7b9972ca858ca7540bbeb0d0d1.jpg","https://d2c3d01lcpw2ui.cloudfront.net/gl/data/editor/2609/fe3907184deb.jpg?t=1788403842239","https://http2.mlstatic.com/D_NQ_NP_729915-CBT117731737741_092026-O.webp"]},
 {id:10,nombre:"Rubor Líquido Trendy Star",descripcion:"Fórmula ligera, acabado natural mate. Tonos: 03, 04, 05.",precio:16000,categoria:"maquillaje",marca:"trendy",variantes:["Tono 03","Tono 04","Tono 05"],imagenes:["https://b2ctrendy.vtexassets.com/assets/vtex.file-manager-graphql/images/1506d358-d898-490c-8aee-fc206ddb14de___0d1ad08aa79b269b91ada9b7ac4ef1c7.jpg","https://b2ctrendy.vtexassets.com/arquivos/ids/159959/RCS2205-RCS2205--01-3.jpg.jpg?v=638774079656930000"]},
 {id:11,nombre:"Rubor en Crema Trendy by Camila Orrego (Rubor Vergüenza)",descripcion:"Acabado natural y luminoso. Se difumina con los dedos.",componentes:"Manteca de Karité + Vitamina E",precio:20000,categoria:"maquillaje",marca:"trendy",imagenes:["https://http2.mlstatic.com/D_NQ_NP_961801-MLA106669725290_022026-O.webp"]},
 {id:12,nombre:"Kit de Cejas Trendy by Camila Orrego",descripcion:"Paleta 2 en 1 con pomada y sombras. Incluye aplicador.",precio:15000,categoria:"maquillaje",marca:"trendy",imagenes:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjLyp5ZXq0bJPwbd5TFB-ceRAYQRptKubUvNqkaSQHnw&s=10"]},
@@ -624,45 +560,24 @@ function sendWhatsApp(){
 }
 
 /* ======= NAVIDAD: INICIO ======= */
-const NAVIDAD=true;     // ← pon false para quitar TODA la temática navideña (el resto de la tienda no cambia)
-// El combo NO tiene descuento propio: su precio es la suma de los precios ACTUALES de cada producto.
-// El ahorro sale solo de los productos que ya tienen descuento en la tienda (precio antes vs. precio ahora).
-const combos=[
- {id:9001,nombre:'Santa Glow',lema:'Protege de día, repara de noche',items:[2,25],desc:'Bloqueador Skin1004 SPF 50 de textura ligera y sin rastro blanco para el día, y mascarilla de colágeno que actúa mientras duermes.'},
- {id:9002,nombre:'Piel de Nieve',lema:'Protección + brotes bajo control',items:[1,30],desc:'Bloqueador Mixsoon SPF 50+ que hidrata y calma, más parches de hidrocoloide para cubrir y cuidar los brotes.'},
- {id:9003,nombre:'Nochebuena Radiante',lema:'Luminosidad + hidratación',items:[24,5,26],desc:'Una ampolla iluminadora con niacinamida y vitamina C, más dos mascarillas que hidratan y calman. Ideal para estrenar piel en las fiestas.'},
- {id:9004,nombre:'Regalo de Reyes',lema:'Limpieza + mascarilla de colágeno',items:[9,24],desc:'Limpiador de bajo pH que limpia sin resecar y mascarilla de hidrogel con bio-colágeno que hidrata y mejora la elasticidad. Un ritual para regalar.'}
-];
-function infoCombo(c){const ps=c.items.map(id=>productos.find(p=>p.id===id)),reg=ps.reduce((s,p)=>s+p.precio,0),promo=ps.reduce((s,p)=>s+pf(p),0);
-  return{ps,reg,promo,ahorro:reg-promo,pct:Math.round((reg-promo)/reg*100),ok:ps.every(p=>!p.agotado)}}
-function renderCombos(){
-  const regalo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C10 7 8 6 8 4.5S10 3 12 7zM12 7c2 0 4-1 4-2.5S14 3 12 7z"/></svg>';
-  $('xGrid').innerHTML=combos.map((c,n)=>{const f=infoCombo(c);
-    const fotos=f.ps.map(p=>`<div class="xph" onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="${p.nombre}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`).join('');
-    const lista=f.ps.map(p=>`<li onclick="openModal(${p.id})"><img referrerpolicy="no-referrer" src="${p.imagenes[0]}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><span>${p.nombre}</span><em>${p.precio>pf(p)?`<s>${fmt(p.precio)}</s>`:''}${fmt(pf(p))}</em></li>`).join('');
-    return `<article class="xc rv" style="--i:${n}"><div class="xtop xn${f.ps.length}"><span class="xnum">Combo 0${n+1}</span>${f.ahorro>0?`<span class="xsello"><b>-${f.pct}%</b><small>dto.</small></span>`:''}<div class="xcol">${fotos}</div></div><div class="xbody"><span class="xlema">${c.lema}</span><h3>${c.nombre}</h3><p class="xdesc">${c.desc}</p><ul class="xinc">${lista}</ul><div class="xpr">${f.ahorro>0?`<span class="xhab">Habitual <s>${fmt(f.reg)}</s></span>`:''}<b>${fmt(f.promo)}</b></div>${f.ahorro>0?`<span class="xahorro">Ahorras ${fmt(f.ahorro)}</span>`:''}<button class="xbtn" ${f.ok?'':'disabled'} onclick="agregarCombo(${c.id},this)">${f.ok?regalo+'Agregar combo':'No disponible'}</button></div></article>`}).join('');
-}
-function agregarCombo(id,btn){const c=combos.find(x=>x.id===id),f=infoCombo(c);if(!f.ok)return;
-  const it=carrito.find(i=>i.id===id);
-  if(it)it.cantidad++;else carrito.push({id,nombre:'Combo '+c.nombre,cantidad:1,variante:null,precioFinal:f.promo,incluye:f.ps.map(p=>p.nombre).join(' + ')});
-  actualizar();
-  if(btn){const t=btn.innerHTML;btn.textContent='✓ Agregado';btn.classList.add('ok');setTimeout(()=>{btn.innerHTML=t;btn.classList.remove('ok')},1300)}}
-function irCombos(){$('navidad').scrollIntoView({behavior:'smooth'})}
+const NAVIDAD=true;     // ← pon false para quitar TODA la decoración navideña y el contador
 function nevar(el,n){const h=(el.offsetHeight||600)+30;
   el.innerHTML=Array.from({length:n},()=>`<i style="--l:${(Math.random()*100).toFixed(1)}%;--s:${(3+Math.random()*5).toFixed(1)}px;--d:${(7+Math.random()*8).toFixed(1)}s;--t:${(-Math.random()*12).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px;--h:${h}px"></i>`).join('')}
-function cuentaNavidad(){const n=new Date(),hoy=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=Math.round((new Date(n.getFullYear(),11,25)-hoy)/864e5);
-  $('cuenta').textContent=d>1?`Faltan ${d} días para Navidad`:d===1?'Mañana es Navidad':d===0?'¡Feliz Navidad!':''}
+function contador(){const box=$('cuenta'),tit=$('cuentaT'),u=['cdD','cdH','cdM','cdS'].map($);
+  const tick=()=>{const n=new Date();
+    if(n.getMonth()===0){box.style.display='none';tit.textContent='¡Feliz Año Nuevo!';return false}
+    const s=Math.max(0,Math.floor((new Date(n.getFullYear()+1,0,1)-n)/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    u.forEach((e,i)=>{e.textContent=String(v[i]).padStart(2,'0')});return true};
+  if(tick()){const id=setInterval(()=>{if(!document.hidden&&!tick())clearInterval(id)},1000)}}
 function navidad(){
   document.body.classList.add('navidad');
   const t=document.querySelector('.ticker div');
-  if(t){const sp=[...t.children],g=sp.slice(0,sp.length/2).map(e=>e.outerHTML).join('');t.innerHTML=('<span>✦ Navidad en La Morena</span><span>◆</span><span>Combos de skincare coreano</span><span>◆</span>'+g).repeat(2)}
-  renderCombos();
-  $('xDesde').textContent=fmt(Math.min(...combos.map(c=>infoCombo(c).promo)));
-  cuentaNavidad();
+  if(t){const sp=[...t.children],g=sp.slice(0,sp.length/2).map(e=>e.outerHTML).join('');t.innerHTML=('<span>✦ Navidad en La Morena</span><span>◆</span><span>Estrena piel en Año Nuevo</span><span>◆</span>'+g).repeat(2)}
+  contador();
   const movil=matchMedia('(max-width:640px)').matches;
   document.querySelectorAll('.nieve').forEach(el=>nevar(el,movil?9:16));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(x.classList.contains('nieve'))x.classList.toggle('pausa',!e.isIntersecting);else if(e.isIntersecting){x.classList.add('in');io.unobserve(x)}}),{threshold:.12});
-  document.querySelectorAll('.nieve,.rv').forEach(el=>io.observe(el));
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('pausa',!e.isIntersecting)),{threshold:.12});
+  document.querySelectorAll('.nieve').forEach(el=>io.observe(el));
 }
 /* ======= NAVIDAD: FIN ======= */
 
